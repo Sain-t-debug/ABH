@@ -96,39 +96,39 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 transition-all duration-300">
+    <header className="sticky top-0 z-50 w-full max-w-full transition-all duration-300 overflow-x-clip">
       {/* Announcement Bar */}
       {announcement.active && (
-        <div className="bg-[#5A3517] text-[#FAF4ED] text-xs py-2 px-4 text-center tracking-wider font-light flex items-center justify-center gap-2 border-b border-[#C5A477]/30">
-          <Sparkles className="w-3.5 h-3.5 text-[#F3CD97] animate-pulse" />
-          <span>{announcement.text}</span>
+        <div className="bg-[#5A3517] text-[#FAF4ED] text-[11px] sm:text-xs py-1.5 sm:py-2 px-3 sm:px-4 text-center tracking-wide sm:tracking-wider font-light flex items-center justify-center gap-1.5 sm:gap-2 border-b border-[#C5A477]/30 overflow-hidden">
+          <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#F3CD97] animate-pulse shrink-0" />
+          <span className="truncate sm:overflow-visible">{announcement.text}</span>
         </div>
       )}
 
       {/* Main Navigation Bar */}
       <nav
-        className={`w-full transition-all duration-300 border-b border-[#DCC8A9]/50 ${
+        className={`w-full max-w-full transition-all duration-300 border-b border-[#DCC8A9]/50 ${
           isScrolled
-            ? 'bg-[#FAF4ED]/95 backdrop-blur-md shadow-lux py-3'
-            : 'bg-[#FAF4ED] py-4'
+            ? 'bg-[#FAF4ED]/95 backdrop-blur-md shadow-lux py-2.5 sm:py-3'
+            : 'bg-[#FAF4ED] py-3 sm:py-4'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-1 sm:gap-4">
             {/* Mobile menu button */}
-            <div className="flex items-center lg:hidden">
+            <div className="flex items-center lg:hidden shrink-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 text-[#5A3517] hover:text-[#E98B50] focus:outline-none"
+                className="p-1.5 -ml-1 text-[#5A3517] hover:text-[#E98B50] focus:outline-none"
                 aria-label="Toggle menu"
               >
-                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                {mobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
               </button>
             </div>
 
             {/* Brand Logo */}
-            <div className="flex items-center justify-center lg:justify-start flex-1 lg:flex-initial">
+            <div className="flex items-center justify-center lg:justify-start min-w-0 shrink">
               <LotusLogo variant="horizontal" size="md" />
             </div>
 
@@ -150,26 +150,26 @@ export default function Navbar() {
             </div>
 
             {/* Action Icons */}
-            <div className="flex items-center space-x-3 sm:space-x-5">
+            <div className="flex items-center space-x-0.5 sm:space-x-3 md:space-x-4 shrink-0">
               {/* Search Icon */}
               <button
                 type="button"
                 onClick={() => setSearchOpen(!searchOpen)}
-                className="p-2 text-[#5A3517] hover:text-[#E98B50] transition-colors focus:outline-none"
+                className="p-1.5 sm:p-2 text-[#5A3517] hover:text-[#E98B50] transition-colors focus:outline-none"
                 aria-label="Search jewelry catalog"
               >
-                <Search className="w-5 h-5" />
+                <Search className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
 
               {/* Wishlist Link */}
               <Link
                 to="/wishlist"
-                className="p-2 text-[#5A3517] hover:text-[#E98B50] transition-colors relative focus:outline-none"
+                className="p-1.5 sm:p-2 text-[#5A3517] hover:text-[#E98B50] transition-colors relative focus:outline-none"
                 aria-label="Wishlist"
               >
-                <Heart className="w-5 h-5" />
+                <Heart className="w-4 h-4 sm:w-5 sm:h-5" />
                 {wishlistCount > 0 && (
-                  <span className="absolute top-1 right-1 w-4 h-4 bg-[#E98B50] text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+                  <span className="absolute 0 top-0.5 right-0.5 sm:top-1 sm:right-1 w-3.5 h-3.5 sm:w-4 sm:h-4 bg-[#E98B50] text-white text-[9px] sm:text-[10px] font-bold rounded-full flex items-center justify-center">
                     {wishlistCount}
                   </span>
                 )}
@@ -178,12 +178,12 @@ export default function Navbar() {
               {/* Cart Link */}
               <Link
                 to="/cart"
-                className="p-2 text-[#5A3517] hover:text-[#E98B50] transition-colors relative focus:outline-none"
+                className="p-1.5 sm:p-2 text-[#5A3517] hover:text-[#E98B50] transition-colors relative focus:outline-none"
                 aria-label="Shopping Cart"
               >
-                <ShoppingBag className="w-5 h-5" />
+                <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
                 {itemCount > 0 && (
-                  <span className="absolute top-1 right-1 w-4 h-4 bg-[#C5A477] text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+                  <span className="absolute 0 top-0.5 right-0.5 sm:top-1 sm:right-1 w-3.5 h-3.5 sm:w-4 sm:h-4 bg-[#C5A477] text-white text-[9px] sm:text-[10px] font-bold rounded-full flex items-center justify-center">
                     {itemCount}
                   </span>
                 )}
@@ -194,15 +194,15 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setAccountDropdownOpen(!accountDropdownOpen)}
-                  className="p-2 text-[#5A3517] hover:text-[#E98B50] transition-colors flex items-center gap-1 focus:outline-none"
+                  className="p-1.5 sm:p-2 text-[#5A3517] hover:text-[#E98B50] transition-colors flex items-center gap-0.5 sm:gap-1 focus:outline-none"
                   aria-label="Customer Account"
                 >
-                  <User className="w-5 h-5" />
+                  <User className="w-4 h-4 sm:w-5 sm:h-5" />
                   <ChevronDown className="w-3.5 h-3.5 text-[#C5A477] hidden sm:block" />
                 </button>
 
                 {accountDropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-64 bg-[#FFF9F1] rounded-lg shadow-lux border border-[#DCC8A9] py-2 z-50">
+                  <div className="absolute right-0 mt-2 w-56 sm:w-64 max-w-[calc(100vw-1.5rem)] bg-[#FFF9F1] rounded-lg shadow-lux border border-[#DCC8A9] py-2 z-50">
                     {isAuthenticated ? (
                       <div>
                         <div className="px-4 py-2 border-b border-[#DCC8A9]/40">
@@ -316,7 +316,7 @@ export default function Navbar() {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden fixed inset-0 top-[90px] bg-[#FAF4ED] z-40 px-6 py-8 border-t border-[#DCC8A9] overflow-y-auto">
+          <div className="lg:hidden fixed inset-x-0 bottom-0 top-[60px] sm:top-[72px] bg-[#FAF4ED] z-40 px-6 py-8 border-t border-[#DCC8A9] overflow-y-auto overflow-x-hidden max-w-full">
             <div className="flex flex-col space-y-6">
               {navLinks.map((link) => (
                 <Link

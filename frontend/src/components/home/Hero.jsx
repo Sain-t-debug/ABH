@@ -66,7 +66,7 @@ export default function Hero() {
           <div className="lg:col-span-5 relative">
             <div className="relative mx-auto max-w-md lg:max-w-none">
               {/* Outer decorative frame */}
-              <div className="absolute -inset-3 rounded-2xl border-2 border-[#C5A477]/40 -rotate-2 transform transition-transform group-hover:rotate-0" />
+              <div className="absolute -inset-1.5 sm:-inset-3 rounded-2xl border-2 border-[#C5A477]/40 -rotate-1 sm:-rotate-2 transform transition-transform group-hover:rotate-0 pointer-events-none" />
 
               {/* Main Lifestyle Image */}
               <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-[#FFF9F1] border border-[#DCC8A9]">

@@ -8,15 +8,15 @@ export default function LotusLogo({
   className = ''
 }) {
   const iconSizes = {
-    sm: 'w-7 h-7',
-    md: 'w-9 h-9',
-    lg: 'w-14 h-14'
+    sm: 'w-6 h-6 sm:w-7 sm:h-7',
+    md: 'w-7 h-7 sm:w-9 sm:h-9',
+    lg: 'w-10 h-10 sm:w-14 sm:h-14'
   };
 
   const textSizes = {
-    sm: { title: 'text-lg tracking-[0.2em]', sub: 'text-[9px] tracking-[0.25em]' },
-    md: { title: 'text-2xl tracking-[0.25em]', sub: 'text-[10px] tracking-[0.3em]' },
-    lg: { title: 'text-4xl tracking-[0.3em]', sub: 'text-xs tracking-[0.35em]' }
+    sm: { title: 'text-base sm:text-lg tracking-[0.18em]', sub: 'text-[8px] sm:text-[9px] tracking-[0.2em]' },
+    md: { title: 'text-base sm:text-2xl tracking-[0.16em] sm:tracking-[0.25em]', sub: 'text-[8px] sm:text-[10px] tracking-[0.2em] sm:tracking-[0.3em]' },
+    lg: { title: 'text-2xl sm:text-4xl tracking-[0.22em] sm:tracking-[0.3em]', sub: 'text-[10px] sm:text-xs tracking-[0.25em] sm:tracking-[0.35em]' }
   };
 
   const LotusIcon = (
@@ -81,7 +81,7 @@ export default function LotusLogo({
 
   const content = (
     <div
-      className={`flex items-center gap-3 transition-opacity duration-200 hover:opacity-95 ${
+      className={`flex items-center gap-1.5 sm:gap-3 transition-opacity duration-200 hover:opacity-95 ${
         variant === 'stacked' ? 'flex-col text-center' : ''
       } ${className}`}
     >

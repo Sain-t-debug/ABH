@@ -4,7 +4,7 @@ import { ArrowRight, Sparkles, Diamond } from '../common/Icons';
 
 export default function BridalSection() {
   return (
-    <section className="py-20 md:py-28 bg-[#5A3517] text-[#FAF4ED] relative overflow-hidden">
+    <section className="py-16 sm:py-20 md:py-28 bg-[#5A3517] text-[#FAF4ED] relative overflow-hidden max-w-full">
       {/* Subtle gold background motifs */}
       <div className="absolute -right-20 -top-20 w-96 h-96 rounded-full bg-[#C5A477]/10 blur-3xl pointer-events-none" />
       <div className="absolute -left-20 -bottom-20 w-96 h-96 rounded-full bg-[#E98B50]/10 blur-3xl pointer-events-none" />

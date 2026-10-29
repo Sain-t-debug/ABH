@@ -19,7 +19,7 @@ export default function BrandStory() {
               </div>
 
               {/* Overlapping Quote Card */}
-              <div className="absolute -bottom-6 -right-4 sm:-right-8 bg-[#FFF9F1] p-5 rounded-xl border border-[#C5A477] shadow-xl max-w-xs">
+              <div className="absolute -bottom-4 right-0 sm:-bottom-6 sm:-right-6 bg-[#FFF9F1] p-4 sm:p-5 rounded-xl border border-[#C5A477] shadow-xl max-w-[270px] sm:max-w-xs">
                 <p className="font-serif italic text-sm text-[#5A3517] leading-relaxed">
                   “Jewelry is not merely an ornament; it is an intimate reflection of your unique poise and grace.”
                 </p>

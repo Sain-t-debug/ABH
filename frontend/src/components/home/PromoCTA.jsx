@@ -20,18 +20,18 @@ export default function PromoCTA() {
           Whether celebrating a momentous milestone or indulging in refined daily luxury, discover handcrafted pieces that resonate with your personal essence.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-full">
           <Link
             to="/shop"
-            className="w-full sm:w-auto px-9 py-4 bg-[#F3CD97] hover:bg-[#E8BE82] text-[#5A3517] font-semibold text-xs tracking-[0.2em] uppercase rounded shadow-lux transition-all duration-300 flex items-center justify-center gap-2 group"
+            className="w-full sm:w-auto px-5 sm:px-9 py-3.5 sm:py-4 bg-[#F3CD97] hover:bg-[#E8BE82] text-[#5A3517] font-semibold text-[11px] sm:text-xs tracking-[0.12em] sm:tracking-[0.2em] uppercase rounded shadow-lux transition-all duration-300 flex items-center justify-center gap-2 group text-center"
           >
             <span>EXPLORE THE COMPLETE BOUTIQUE</span>
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 shrink-0" />
           </Link>
 
           <Link
             to="/contact"
-            className="w-full sm:w-auto px-9 py-4 bg-transparent hover:bg-[#FFF9F1] text-[#5A3517] border border-[#5A3517]/40 hover:border-[#5A3517] font-semibold text-xs tracking-[0.2em] uppercase rounded transition-all duration-300"
+            className="w-full sm:w-auto px-5 sm:px-9 py-3.5 sm:py-4 bg-transparent hover:bg-[#FFF9F1] text-[#5A3517] border border-[#5A3517]/40 hover:border-[#5A3517] font-semibold text-[11px] sm:text-xs tracking-[0.12em] sm:tracking-[0.2em] uppercase rounded transition-all duration-300 text-center"
           >
             CONCIERGE INQUIRY
           </Link>

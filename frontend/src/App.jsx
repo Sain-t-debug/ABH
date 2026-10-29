@@ -50,11 +50,11 @@ function ProtectedRoute({ children }) {
 // Layout with Navbar + Footer
 function MainLayout({ children }) {
   return (
-    <>
+    <div className="min-h-screen flex flex-col w-full max-w-full overflow-x-hidden">
       <Navbar />
-      <main>{children}</main>
+      <main className="flex-1 w-full max-w-full overflow-x-hidden">{children}</main>
       <Footer />
-    </>
+    </div>
   );
 }
 

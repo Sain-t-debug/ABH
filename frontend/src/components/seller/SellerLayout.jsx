@@ -68,9 +68,9 @@ export default function SellerLayout({ children }) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FAF4ED] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#FAF4ED] flex flex-col lg:flex-row w-full max-w-full overflow-x-hidden">
       {/* Sidebar Navigation */}
-      <aside className="w-full lg:w-64 bg-[#FFF9F1] border-b lg:border-b-0 lg:border-r border-[#DCC8A9] p-6 flex flex-col justify-between shrink-0">
+      <aside className="w-full lg:w-64 bg-[#FFF9F1] border-b lg:border-b-0 lg:border-r border-[#DCC8A9] p-4 sm:p-6 flex flex-col justify-between shrink-0">
         <div className="space-y-6">
           <div className="pb-4 border-b border-[#DCC8A9]">
             <LotusLogo variant="horizontal" size="sm" linkTo="/seller" />
@@ -120,7 +120,7 @@ export default function SellerLayout({ children }) {
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 p-6 sm:p-10 max-w-7xl overflow-x-hidden">
+      <main className="flex-1 p-4 sm:p-6 lg:p-10 max-w-7xl w-full overflow-x-hidden">
         {children}
       </main>
     </div>

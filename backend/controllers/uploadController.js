@@ -1,0 +1,118 @@
+import multer from 'multer';
+import path from 'path';
+import fs from 'fs';
+import { fileURLToPath } from 'url';
+import { v2 as cloudinary } from 'cloudinary';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Configure Cloudinary if credentials are present
+const isCloudinaryConfigured = () => {
+  return (
+    process.env.CLOUDINARY_CLOUD_NAME &&
+    process.env.CLOUDINARY_API_KEY &&
+    process.env.CLOUDINARY_API_SECRET
+  );
+};
+
+const configureCloudinary = () => {
+  if (!isCloudinaryConfigured()) return false;
+
+  cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
+  });
+
+  return true;
+};
+
+// Local storage fallback configuration (must match the static folder in server.js)
+const uploadsDir = path.join(__dirname, '..', 'public', 'uploads');
+if (!fs.existsSync(uploadsDir)) {
+  fs.mkdirSync(uploadsDir, { recursive: true });
+}
+
+const storage = multer.diskStorage({
+  destination(req, file, cb) {
+    cb(null, uploadsDir);
+  },
+  filename(req, file, cb) {
+    const ext = path.extname(file.originalname);
+    const uniqueName = `abh-jewelry-${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`;
+    cb(null, uniqueName);
+  }
+});
+
+// File filter to allow image types only
+const fileFilter = (req, file, cb) => {
+  const allowedTypes = /jpeg|jpg|png|webp|avif/;
+  const ext = allowedTypes.test(path.extname(file.originalname).toLowerCase());
+  const mime = allowedTypes.test(file.mimetype);
+
+  if (ext && mime) {
+    return cb(null, true);
+  }
+  cb(new Error('Only image files (JPEG, PNG, WEBP, AVIF) are permitted!'));
+};
+
+export const upload = multer({
+  storage,
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
+  fileFilter
+});
+
+// @desc    Upload product image (Seller only)
+// @route   POST /api/upload
+// @access  Private (Seller only)
+export const handleUpload = async (req, res, next) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        message: 'No image file uploaded'
+      });
+    }
+
+    // If Cloudinary credentials are configured, upload to Cloudinary
+    if (configureCloudinary()) {
+      try {
+        const uploadResult = await cloudinary.uploader.upload(req.file.path, {
+          folder: 'adorne_by_heeba/products',
+          transformation: [
+            { width: 1200, height: 1200, crop: 'limit' },
+            { quality: 'auto:good' },
+            { fetch_format: 'auto' }
+          ]
+        });
+
+        // Delete temporary local file
+        fs.unlinkSync(req.file.path);
+
+        return res.status(200).json({
+          success: true,
+          provider: 'cloudinary',
+          url: uploadResult.secure_url,
+          public_id: uploadResult.public_id,
+          message: 'Image successfully uploaded to Cloudinary'
+        });
+      } catch (cloudErr) {
+        console.warn('Cloudinary upload failed, falling back to local storage URL:', cloudErr.message);
+      }
+    }
+
+    // Local storage fallback
+    const localUrl = `/uploads/${req.file.filename}`;
+    res.status(200).json({
+      success: true,
+      provider: 'local',
+      url: localUrl,
+      public_id: req.file.filename,
+      message: 'Image saved locally (Cloudinary credentials not detected or skipped)'
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+

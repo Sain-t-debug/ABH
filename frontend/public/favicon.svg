@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5C79E"/>
+      <stop offset="50%" stop-color="#C5A477"/>
+      <stop offset="100%" stop-color="#8C6838"/>
+    </linearGradient>
+  </defs>
+  <!-- Center Lotus Petal -->
+  <path d="M50 15 C45 35, 42 58, 50 78 C58 58, 55 35, 50 15 Z" fill="url(#goldGrad)"/>
+  <!-- Left Inner Petal -->
+  <path d="M48 28 C34 42, 28 62, 45 78 C40 60, 42 42, 48 28 Z" fill="url(#goldGrad)" opacity="0.9"/>
+  <!-- Right Inner Petal -->
+  <path d="M52 28 C66 42, 72 62, 55 78 C60 60, 58 42, 52 28 Z" fill="url(#goldGrad)" opacity="0.9"/>
+  <!-- Left Outer Petal -->
+  <path d="M43 45 C22 55, 15 72, 38 82 C30 70, 36 57, 43 45 Z" fill="url(#goldGrad)" opacity="0.8"/>
+  <!-- Right Outer Petal -->
+  <path d="M57 45 C78 55, 85 72, 62 82 C70 70, 64 57, 57 45 Z" fill="url(#goldGrad)" opacity="0.8"/>
+  <!-- Lotus Base Calyx -->
+  <path d="M30 83 C42 88, 58 88, 70 83 C60 86, 40 86, 30 83 Z" fill="url(#goldGrad)"/>
+</svg>
+

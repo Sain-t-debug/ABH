@@ -1,0 +1,144 @@
+import express from 'express';
+import dotenv from 'dotenv';
+import cors from 'cors';
+import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+import { connectDB, disconnectDB } from './config/db.js';
+import { apiLimiter } from './middleware/rateLimiter.js';
+import { errorHandler } from './middleware/errorHandler.js';
+
+import authRoutes from './routes/authRoutes.js';
+import productRoutes from './routes/productRoutes.js';
+import orderRoutes from './routes/orderRoutes.js';
+import reviewRoutes from './routes/reviewRoutes.js';
+import storeRoutes from './routes/storeRoutes.js';
+import uploadRoutes from './routes/uploadRoutes.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Load environment variables
+dotenv.config();
+
+const app = express();
+
+// Security Middlewares
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' }
+  })
+);
+
+// CORS Configuration
+const allowedOrigins = [
+  process.env.CLIENT_URL || process.env.FRONTEND_URL || 'http://localhost:5173',
+  'http://localhost:3000',
+  'http://127.0.0.1:5173'
+];
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // allow requests with no origin like curl or mobile apps
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.indexOf(origin) !== -1 || process.env.NODE_ENV !== 'production') {
+        return callback(null, true);
+      }
+      return callback(new Error('CORS policy: Not allowed by origin'));
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
+  })
+);
+
+// Body parsers
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+app.use(cookieParser());
+
+// Static folder for local uploads
+app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
+
+// General Rate Limiting for API routes
+app.use('/api', apiLimiter);
+
+// Health check endpoint
+app.get('/api/health', (req, res) => {
+  res.status(200).json({
+    status: 'ok',
+    store: 'ADORNE BY HEEBA API',
+    version: '1.0.0',
+    timestamp: new Date().toISOString()
+  });
+});
+
+// Mount Routes
+app.use('/api/auth', authRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/orders', orderRoutes);
+app.use('/api/reviews', reviewRoutes);
+app.use('/api/store', storeRoutes);
+app.use('/api/upload', uploadRoutes);
+
+// 404 Route handler
+app.use('*', (req, res) => {
+  res.status(404).json({
+    success: false,
+    message: `API endpoint ${req.originalUrl} not found.`
+  });
+});
+
+// Centralized Error Handling Middleware
+app.use(errorHandler);
+
+const PORT = process.env.PORT || 5000;
+
+const startServer = async () => {
+  try {
+    // Connect before listening so the API never accepts requests without a DB.
+    await connectDB();
+  } catch (error) {
+    console.error(`Failed to start server: ${error.message}`);
+    process.exit(1);
+  }
+
+  const server = app.listen(PORT, () => {
+    console.log(`\n======================================================`);
+    console.log(`  ADORNE BY HEEBA — Premium Jewelry Storefront API`);
+    console.log(`  Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
+    console.log(`  Health Check: http://localhost:${PORT}/api/health`);
+    console.log(`======================================================\n`);
+  });
+
+  // Graceful shutdown: stop accepting requests, then close DB connections.
+  const shutdown = async (signal) => {
+    console.log(`\n${signal} received. Shutting down gracefully...`);
+    server.close(async () => {
+      try {
+        await disconnectDB();
+      } catch (error) {
+        console.error(`Error while closing MongoDB connection: ${error.message}`);
+      } finally {
+        process.exit(0);
+      }
+    });
+  };
+
+  process.on('SIGINT', () => shutdown('SIGINT'));
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+};
+
+startServer();
+
+// Handle unhandled promise rejections
+process.on('unhandledRejection', (err) => {
+  console.error(`Unhandled Rejection Error: ${err.message}`);
+  // Keep server alive or exit safely
+});
+
+export default app;
+

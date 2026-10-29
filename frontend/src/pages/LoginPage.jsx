@@ -20,7 +20,7 @@ export default function LoginPage() {
     setErrorMsg(null);
     setLoading(true);
 
-    const result = await login(email, password);
+    const result = await login(email.trim(), password.trim());
     setLoading(false);
 
     if (result?.success) {

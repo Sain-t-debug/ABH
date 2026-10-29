@@ -8,7 +8,8 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "seed": "node scripts/seedData.js",
-    "provision": "node scripts/provisionSeller.js"
+    "provision": "node scripts/provisionSeller.js",
+    "provision:seller": "node scripts/provisionSeller.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

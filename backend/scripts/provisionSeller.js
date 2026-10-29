@@ -43,9 +43,9 @@ const provisionSeller = async () => {
         role: 'seller', // Sole authorized administrative seller
         phone: sellerPhone,
         shippingAddress: {
-          street: 'Victoria Island Boutique',
-          city: 'Lagos',
-          state: 'Lagos',
+          street: 'Adorne By Heeba',
+          city: 'Osobo',
+          state: 'Osun',
           country: 'Nigeria'
         }
       });

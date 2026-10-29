@@ -69,3 +69,44 @@
   -webkit-backdrop-filter: blur(12px);
 }
 
+/* ─── Responsive Media Queries & Helpers ───────────────────────── */
+
+/* Mobile devices (below 640px) */
+@media screen and (max-width: 639px) {
+  .responsive-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .mobile-text-balance {
+    text-wrap: balance;
+  }
+  .mobile-stack {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+}
+
+/* Tablets & iPads (640px to 1023px) */
+@media screen and (min-width: 640px) and (max-width: 1023px) {
+  .responsive-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* Desktop & Large Displays (1024px and up) */
+@media screen and (min-width: 1024px) {
+  .responsive-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  nav, footer, .seller-sidebar, .no-print {
+    display: none !important;
+  }
+}
+
+

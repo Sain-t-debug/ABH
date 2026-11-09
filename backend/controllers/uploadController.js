@@ -45,21 +45,21 @@ const storage = multer.diskStorage({
   }
 });
 
-// File filter to allow image types only
+// File filter to allow ANY image format (JPEG, PNG, WEBP, AVIF, GIF, SVG, BMP, HEIC, HEIF, TIFF, etc.)
 const fileFilter = (req, file, cb) => {
-  const allowedTypes = /jpeg|jpg|png|webp|avif/;
-  const ext = allowedTypes.test(path.extname(file.originalname).toLowerCase());
-  const mime = allowedTypes.test(file.mimetype);
+  const isImageMime = file.mimetype && file.mimetype.toLowerCase().startsWith('image/');
+  const imageExtRegex = /\.(jpe?g|png|webp|avif|gif|svg|bmp|tiff?|ico|heic|heif|jfif)$/i;
+  const isImageExt = imageExtRegex.test(path.extname(file.originalname).toLowerCase());
 
-  if (ext && mime) {
+  if (isImageMime || isImageExt) {
     return cb(null, true);
   }
-  cb(new Error('Only image files (JPEG, PNG, WEBP, AVIF) are permitted!'));
+  cb(new Error('Only image files (JPEG, PNG, WEBP, AVIF, GIF, SVG, BMP, HEIC, TIFF, etc.) are permitted!'));
 };
 
 export const upload = multer({
   storage,
-  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
+  limits: { fileSize: 25 * 1024 * 1024 }, // 25MB limit to allow high-resolution smartphone & camera uploads
   fileFilter
 });
 

@@ -12,6 +12,7 @@ const categories = [
   'Bracelets',
   'Anklets',
   'Bridal Collection',
+  'Perfumes',
   'More Accessories'
 ];
 

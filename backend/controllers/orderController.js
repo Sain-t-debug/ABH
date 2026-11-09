@@ -256,9 +256,13 @@ export const getOrderById = async (req, res, next) => {
     }
 
     // Security rule: Only the customer who placed the order or the seller can view it
+    const customerId = order.customer?._id
+      ? order.customer._id.toString()
+      : order.customer?.toString();
+
     if (
       req.user.role !== 'seller' &&
-      order.customer._id.toString() !== req.user._id.toString()
+      customerId !== req.user._id.toString()
     ) {
       return res.status(403).json({
         success: false,

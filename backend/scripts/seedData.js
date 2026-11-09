@@ -339,6 +339,73 @@ const sampleProducts = [
     ]
   },
 
+  // PERFUMES & HAUTE FRAGRANCES
+  {
+    name: 'Sultana Rose & Pure White Oud Extrait de Parfum',
+    category: 'Perfumes',
+    price: 45000,
+    discountPrice: 39500,
+    stock: 20,
+    materials: ['Natural Essential Oils', 'French Damask Rose', 'Aged Cambodian White Oud', 'Crystal Glass Flacon'],
+    sizes: ['50ml Extrait', '100ml Extrait'],
+    isFeatured: true,
+    isNewArrival: true,
+    isBridal: true,
+    description: 'An intoxicating, regal symphony of velvety Damascus roses steeped in warm Cambodian white oud, delicate vanilla bean, and sheer white amber. High oil concentration (30%) delivers over 14 hours of magnetic sillage.',
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80',
+        alt: 'Sultana Rose & White Oud Luxury Perfume',
+        isPrimary: true
+      },
+      {
+        url: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=800&q=80',
+        alt: 'Sultana Rose Perfume Flacon',
+        isPrimary: false
+      }
+    ]
+  },
+  {
+    name: 'Smoked Amber & Cashmere Vanilla Elixir',
+    category: 'Perfumes',
+    price: 42000,
+    discountPrice: 0,
+    stock: 15,
+    materials: ['Artisanal Fragrance Oil', 'Madagascar Vanilla Pods', 'Smoked Golden Amber', 'Gold Atomizer'],
+    sizes: ['50ml Extrait', '100ml Extrait'],
+    isFeatured: true,
+    isNewArrival: false,
+    isBridal: false,
+    description: 'Sensual warmth captured in glass. Opens with spiced bergamot, melts into creamy bourbon vanilla and smoked golden amber, resting on a base of cashmere musk and cedarwood.',
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=800&q=80',
+        alt: 'Smoked Amber & Cashmere Vanilla Perfume',
+        isPrimary: true
+      }
+    ]
+  },
+  {
+    name: 'Oud Nectar & Golden Honey Mist',
+    category: 'Perfumes',
+    price: 36000,
+    discountPrice: 32000,
+    stock: 25,
+    materials: ['Pure Perfumer Alcohol Base', 'Wildflower Honey', 'Agarwood Resin', 'Faceted Glass Flacon'],
+    sizes: ['50ml Extrait'],
+    isFeatured: false,
+    isNewArrival: true,
+    isBridal: false,
+    description: 'Sun-drenched honey meets the mysterious depths of Arabian agarwood. A rich, gourmand fragrance that leaves an opulent trail wherever you step.',
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80',
+        alt: 'Oud Nectar & Golden Honey Perfume',
+        isPrimary: true
+      }
+    ]
+  },
+
   // MORE ACCESSORIES
   {
     name: 'Signature Velvet Jewelry Travel Case',

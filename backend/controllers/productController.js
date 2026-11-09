@@ -141,6 +141,7 @@ export const getCategories = async (req, res, next) => {
       'Bracelets',
       'Anklets',
       'Bridal Collection',
+      'Perfumes',
       'More Accessories'
     ];
 

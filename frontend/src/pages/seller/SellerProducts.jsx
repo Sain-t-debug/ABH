@@ -19,6 +19,7 @@ const categories = [
   'Bracelets',
   'Anklets',
   'Bridal Collection',
+  'Perfumes',
   'More Accessories'
 ];
 
@@ -524,7 +525,7 @@ export default function SellerProducts() {
                       <span>{uploadingImage ? 'Uploading...' : 'Upload'}</span>
                       <input
                         type="file"
-                        accept="image/*"
+                        accept="image/*,.jpeg,.jpg,.png,.webp,.gif,.avif,.heic,.heif,.svg,.bmp,.tiff,.tif,.jfif"
                         onChange={handleImageFileChange}
                         className="hidden"
                       />

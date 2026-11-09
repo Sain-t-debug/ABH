@@ -8,6 +8,7 @@ import {
   AnkletIcon,
   BridalIcon,
   AccessoriesIcon,
+  PerfumeIcon,
   ArrowRight
 } from '../common/Icons';
 
@@ -48,7 +49,14 @@ export default function Categories() {
       tagline: 'Tiaras, Chokers & Suites',
       icon: BridalIcon,
       path: '/shop?category=Bridal+Collection',
-      featured: true
+      badge: 'Royal'
+    },
+    {
+      name: 'Perfumes',
+      tagline: 'Artisanal Scents & Extrait',
+      icon: PerfumeIcon,
+      path: '/shop?category=Perfumes',
+      badge: 'Haute'
     },
     {
       name: 'More Accessories',
@@ -83,12 +91,15 @@ export default function Categories() {
               <Link
                 key={cat.name}
                 to={cat.path}
-                className={`group relative p-6 rounded-xl border transition-all duration-300 flex flex-col items-center text-center ${
-                  cat.featured
-                    ? 'col-span-2 sm:col-span-1 lg:col-span-2 bg-[#FFF9F1] border-[#C5A477] shadow-lux hover:shadow-lux-hover'
-                    : 'bg-[#FFF9F1] border-[#DCC8A9] hover:border-[#C5A477] hover:shadow-lux'
-                }`}
+                className="group relative p-5 sm:p-6 rounded-xl border transition-all duration-300 flex flex-col items-center text-center bg-[#FFF9F1] border-[#DCC8A9] hover:border-[#C5A477] hover:shadow-lux"
               >
+                {/* Badge if present */}
+                {cat.badge && (
+                  <span className="absolute top-2 left-2 px-2 py-0.5 rounded text-[9px] uppercase font-bold tracking-widest bg-[#5A3517] text-[#F3CD97]">
+                    {cat.badge}
+                  </span>
+                )}
+
                 {/* Decorative corner accent */}
                 <div className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#C5A477]/40 group-hover:bg-[#E98B50] transition-colors" />
 

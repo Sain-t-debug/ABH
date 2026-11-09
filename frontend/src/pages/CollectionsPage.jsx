@@ -31,6 +31,13 @@ export default function CollectionsPage() {
       image: 'https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?auto=format&fit=crop&w=800&q=80',
       link: '/shop?category=Anklets',
       tag: 'Waterproof 18K'
+    },
+    {
+      title: 'The Royal Fragrance & Oud Sanctuary',
+      description: 'Artisanal Extrait de Parfum and Arabian Oud blends designed with 30% oil concentration to linger with enchanting magnetic sillage from dawn to dusk.',
+      image: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80',
+      link: '/shop?category=Perfumes',
+      tag: 'Haute Parfumerie'
     }
   ];
 

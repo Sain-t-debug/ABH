@@ -347,3 +347,24 @@ export const AccessoriesIcon = ({ className = 'w-8 h-8' }) => (
     <path d="M18 14 V10 C18 8.895 18.895 8 20 8 H28 C29.105 8 30 8.895 30 10 V14" stroke="#C5A477" strokeWidth="2" />
   </svg>
 );
+
+export const PerfumeIcon = ({ className = 'w-8 h-8' }) => (
+  <svg className={className} viewBox="0 0 48 48" fill="none">
+    {/* Gem faceted stopper */}
+    <rect x="18" y="5" width="12" height="7" rx="1.5" fill="#F3CD97" stroke="#C5A477" strokeWidth="1.8" />
+    {/* Atomizer neck collar */}
+    <rect x="21" y="12" width="6" height="4" fill="#C5A477" />
+    {/* Flacon shoulder & main bottle */}
+    <path
+      d="M16 16 H32 L36 21 V41 C36 42.6569 34.6569 44 33 44 H15 C13.3431 44 12 42.6569 12 41 V21 L16 16 Z"
+      stroke="#C5A477"
+      strokeWidth="2.2"
+      fill="#FFF9F1"
+    />
+    {/* Liquid shimmer level */}
+    <path d="M14 28 Q24 26 34 28" stroke="#E98B50" strokeWidth="1.2" strokeDasharray="2 2" fill="none" />
+    {/* Center luxury seal badge */}
+    <rect x="18" y="27" width="12" height="10" rx="1.5" fill="#FAF4ED" stroke="#C5A477" strokeWidth="1.4" />
+    <circle cx="24" cy="32" r="2" fill="#E98B50" />
+  </svg>
+);

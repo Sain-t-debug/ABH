@@ -47,9 +47,10 @@ const productSchema = new mongoose.Schema(
           'Bracelets',
           'Anklets',
           'Bridal Collection',
+          'Perfumes',
           'More Accessories'
         ],
-        message: '{VALUE} is not a supported jewelry category'
+        message: '{VALUE} is not a supported boutique category'
       }
     },
     price: {

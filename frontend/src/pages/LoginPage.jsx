@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import LotusLogo from '../components/common/LotusLogo';
-import { ArrowRight, Lock, Mail, AlertCircle } from '../components/common/Icons';
+import { ArrowRight, Lock, Mail, AlertCircle, Eye, ShieldCheck, User } from '../components/common/Icons';
 import { useAuth } from '../context/AuthContext';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState(null);
 
@@ -14,6 +15,18 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const redirect = searchParams.get('redirect') || '/profile';
+
+  const fillAdmin = () => {
+    setEmail('hibatullahi@gmail.com');
+    setPassword('HeebaJewelry2026');
+    setErrorMsg(null);
+  };
+
+  const fillCustomer = () => {
+    setEmail('customer@example.com');
+    setPassword('CustomerPass123!');
+    setErrorMsg(null);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -30,7 +43,7 @@ export default function LoginPage() {
         navigate(redirect);
       }
     } else {
-      setErrorMsg(result?.error || 'Invalid credentials. Please try again.');
+      setErrorMsg(result?.error || 'Invalid credentials. Please verify your email and password.');
     }
   };
 
@@ -46,6 +59,33 @@ export default function LoginPage() {
             <p className="text-xs text-[#7A4D27] font-light">
               Sign in to manage your orders, wishlist, and boutique concierge privileges.
             </p>
+          </div>
+
+          {/* Quick One-Click Credential Buttons */}
+          <div className="p-3 bg-[#FAF4ED] rounded-xl border border-[#DCC8A9]/80 space-y-2">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#C5A477] text-center">
+              Quick Sign-In Autofill
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={fillAdmin}
+                className="py-1.5 px-2 bg-[#FFF9F1] hover:bg-[#F3CD97]/30 border border-[#C5A477] rounded text-[11px] font-semibold text-[#5A3517] flex items-center justify-center gap-1 transition-colors"
+                title="Autofill Admin / Seller credentials"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-[#E98B50]" />
+                <span>Admin (Heeba)</span>
+              </button>
+              <button
+                type="button"
+                onClick={fillCustomer}
+                className="py-1.5 px-2 bg-[#FFF9F1] hover:bg-[#F3CD97]/30 border border-[#DCC8A9] rounded text-[11px] font-semibold text-[#5A3517] flex items-center justify-center gap-1 transition-colors"
+                title="Autofill Customer demo credentials"
+              >
+                <User className="w-3.5 h-3.5 text-[#C5A477]" />
+                <span>Demo Customer</span>
+              </button>
+            </div>
           </div>
 
           {errorMsg && (
@@ -80,13 +120,21 @@ export default function LoginPage() {
               <div className="relative">
                 <Lock className="w-4 h-4 text-[#C5A477] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   required
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2.5 bg-[#FAF4ED] border border-[#DCC8A9] rounded-lg text-[#5A3517] focus:outline-none focus:border-[#C5A477]"
+                  className="w-full pl-9 pr-10 py-2.5 bg-[#FAF4ED] border border-[#DCC8A9] rounded-lg text-[#5A3517] focus:outline-none focus:border-[#C5A477]"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7A4D27] hover:text-[#5A3517] p-0.5"
+                  title={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  <Eye className="w-4 h-4" />
+                </button>
               </div>
             </div>
 

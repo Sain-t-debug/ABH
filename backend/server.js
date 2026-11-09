@@ -17,6 +17,7 @@ import orderRoutes from './routes/orderRoutes.js';
 import reviewRoutes from './routes/reviewRoutes.js';
 import storeRoutes from './routes/storeRoutes.js';
 import uploadRoutes from './routes/uploadRoutes.js';
+import User from './models/User.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -117,10 +118,48 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
+const ensureDefaultAccounts = async () => {
+  try {
+    const sellerEmail = (process.env.SELLER_EMAIL || 'hibatullahi@gmail.com').toLowerCase().trim();
+    const sellerPassword = process.env.SELLER_PASSWORD || 'HeebaJewelry2026';
+
+    let seller = await User.findOne({ email: sellerEmail });
+    if (!seller) {
+      await User.create({
+        name: process.env.SELLER_NAME || 'Heeba (Store Owner)',
+        email: sellerEmail,
+        password: sellerPassword,
+        role: 'seller',
+        phone: process.env.SELLER_PHONE || '+2347064226765'
+      });
+      console.log(`[Init] Ensured sole seller account: ${sellerEmail}`);
+    } else if (seller.role !== 'seller') {
+      seller.role = 'seller';
+      await seller.save();
+    }
+
+    const demoCustomerEmail = 'customer@example.com';
+    let demoCust = await User.findOne({ email: demoCustomerEmail });
+    if (!demoCust) {
+      await User.create({
+        name: 'Amina Al-Mansoor',
+        email: demoCustomerEmail,
+        password: 'CustomerPass123!',
+        role: 'customer',
+        phone: '+234 809 111 2233'
+      });
+      console.log(`[Init] Ensured demo customer account: ${demoCustomerEmail}`);
+    }
+  } catch (err) {
+    console.warn(`[Init] ensureDefaultAccounts note: ${err.message}`);
+  }
+};
+
 const startServer = async () => {
   try {
     // Connect before listening so the API never accepts requests without a DB.
     await connectDB();
+    await ensureDefaultAccounts();
   } catch (error) {
     console.error(`Failed to start server: ${error.message}`);
     process.exit(1);

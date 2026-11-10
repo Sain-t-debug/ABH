@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import LotusLogo from '../components/common/LotusLogo';
-import { ArrowRight, Lock, Mail, AlertCircle, Eye, ShieldCheck } from '../components/common/Icons';
+import { ArrowRight, Lock, Mail, AlertCircle, Eye } from '../components/common/Icons';
 import { useAuth } from '../context/AuthContext';
 
 export default function LoginPage() {
@@ -15,12 +15,6 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const redirect = searchParams.get('redirect') || '/profile';
-
-  const fillAdmin = () => {
-    setEmail('adornebyheeba@gmail.com');
-    setPassword('HeebaJewelry2026');
-    setErrorMsg(null);
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -55,24 +49,6 @@ export default function LoginPage() {
             </p>
           </div>
 
-          {/* Quick One-Click Credential Button */}
-          <div className="p-3 bg-[#FAF4ED] rounded-xl border border-[#DCC8A9]/80 space-y-2">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#C5A477] text-center">
-              Quick Sign-In Autofill
-            </p>
-            <div>
-              <button
-                type="button"
-                onClick={fillAdmin}
-                className="w-full py-1.5 px-2 bg-[#FFF9F1] hover:bg-[#F3CD97]/30 border border-[#C5A477] rounded text-[11px] font-semibold text-[#5A3517] flex items-center justify-center gap-1.5 transition-colors"
-                title="Autofill Admin / Seller credentials"
-              >
-                <ShieldCheck className="w-3.5 h-3.5 text-[#E98B50]" />
-                <span>Admin / Store Owner (Heeba)</span>
-              </button>
-            </div>
-          </div>
-
           {errorMsg && (
             <div className="p-3 bg-red-100 border border-red-300 rounded-lg text-xs text-red-800 font-medium flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
@@ -90,7 +66,7 @@ export default function LoginPage() {
                 <input
                   type="text"
                   required
-                  placeholder="adornebyheeba@gmail.com or phone"
+                  placeholder="name@example.com or phone number"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full pl-9 pr-3 py-2.5 bg-[#FAF4ED] border border-[#DCC8A9] rounded-lg text-[#5A3517] focus:outline-none focus:border-[#C5A477]"

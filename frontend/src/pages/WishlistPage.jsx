@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Heart, ShoppingBag, Trash2, ArrowRight } from '../components/common/Icons';
 import { useWishlist } from '../context/WishlistContext';
 import { useCart } from '../context/CartContext';
+import { resolveImageUrl, handleImageError } from '../utils/imageUtils';
 
 export default function WishlistPage() {
   const { wishlist, removeFromWishlist } = useWishlist();
@@ -55,9 +56,7 @@ export default function WishlistPage() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
           {wishlist.map((item) => {
             const product = item;
-            const primaryImage =
-              product.images?.[0]?.url ||
-              'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=400&q=80';
+            const primaryImage = resolveImageUrl(product.images?.[0]?.url);
             const isOutOfStock = product.stock <= 0;
             const price =
               product.discountPrice > 0 ? product.discountPrice : product.price;
@@ -72,6 +71,7 @@ export default function WishlistPage() {
                     <img
                       src={primaryImage}
                       alt={product.name}
+                      onError={handleImageError}
                       className="w-full h-full object-cover object-center"
                     />
                     <button

@@ -16,6 +16,7 @@ import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
+import { resolveImageUrl, handleImageError } from '../utils/imageUtils';
 
 export default function ProductDetailPage() {
   const { id } = useParams();
@@ -87,7 +88,9 @@ export default function ProductDetailPage() {
   const wishlisted = isInWishlist(product._id);
   const isOutOfStock = product.stock <= 0;
   const hasDiscount = product.discountPrice > 0 && product.discountPrice < product.price;
-  const activeImage = product.images?.[activeImageIndex]?.url || product.images?.[0]?.url;
+  const activeImage = resolveImageUrl(
+    product.images?.[activeImageIndex]?.url || product.images?.[0]?.url
+  );
 
   const formattedPrice = (price) =>
     new Intl.NumberFormat('en-NG', {
@@ -159,6 +162,7 @@ export default function ProductDetailPage() {
               <img
                 src={activeImage}
                 alt={product.name}
+                onError={handleImageError}
                 className="w-full h-full object-cover object-center transition-all duration-500"
               />
               <button
@@ -190,8 +194,9 @@ export default function ProductDetailPage() {
                     }`}
                   >
                     <img
-                      src={img.url}
+                      src={resolveImageUrl(img.url)}
                       alt={img.alt || `Thumbnail ${idx}`}
+                      onError={handleImageError}
                       className="w-full h-full object-cover"
                     />
                   </button>

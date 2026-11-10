@@ -11,6 +11,12 @@ import {
   Sparkles
 } from '../../components/common/Icons';
 import api from '../../services/api';
+import {
+  resolveImageUrl,
+  handleImageError,
+  compressImageFile,
+  DEFAULT_JEWELRY_IMAGE
+} from '../../utils/imageUtils';
 
 const categories = [
   'Rings',
@@ -86,7 +92,7 @@ export default function SellerProducts() {
       stock: '10',
       materials: '18K Gold Plated Stainless Steel, Hypoallergenic',
       sizes: 'Standard, Size 6, Size 7, Size 8',
-      imageUrl: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80',
+      imageUrl: '',
       isFeatured: false,
       isNewArrival: true,
       isBridal: false,
@@ -120,28 +126,42 @@ export default function SellerProducts() {
   };
 
   const handleImageFileChange = async (e) => {
-    const file = e.target.files[0];
+    const file = e.target.files?.[0];
     if (!file) return;
 
     setUploadingImage(true);
     setFormError(null);
+
     try {
-      const data = new FormData();
-      data.append('image', file);
-      const res = await api.uploadImage(data);
-      if (res.success && res.url) {
-        setFormData((prev) => ({ ...prev, imageUrl: res.url }));
+      // 1. Immediately compress client-side and set as preview & fallback (works on any host)
+      const compressedDataUri = await compressImageFile(file);
+      setFormData((prev) => ({ ...prev, imageUrl: compressedDataUri }));
+
+      // 2. Also send to server upload endpoint for Cloudinary / backend storage
+      try {
+        const data = new FormData();
+        data.append('image', file);
+        const res = await api.uploadImage(data);
+        if (res.success && res.url) {
+          setFormData((prev) => ({ ...prev, imageUrl: res.url }));
+        }
+      } catch (uploadErr) {
+        console.warn('Backend upload fell back to embedded client data URI:', uploadErr.message);
+        // Compressed data URI is already set, so image is guaranteed to work!
       }
     } catch (err) {
-      setFormError('Image upload failed: ' + err.message);
+      setFormError('Failed to process image: ' + err.message);
     } finally {
       setUploadingImage(false);
+      e.target.value = '';
     }
   };
 
   const handleFormSubmit = async (e) => {
     e.preventDefault();
     setFormError(null);
+
+    const primaryUrl = formData.imageUrl.trim() || DEFAULT_JEWELRY_IMAGE;
 
     const payload = {
       name: formData.name,
@@ -154,7 +174,7 @@ export default function SellerProducts() {
       sizes: formData.sizes.split(',').map((s) => s.trim()).filter(Boolean),
       images: [
         {
-          url: formData.imageUrl || 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80',
+          url: resolveImageUrl(primaryUrl),
           alt: formData.name,
           isPrimary: true
         }
@@ -296,8 +316,9 @@ export default function SellerProducts() {
                     <tr key={p._id} className="hover:bg-[#FAF4ED]/50 transition-colors">
                       <td className="py-3 px-4">
                         <img
-                          src={p.images?.[0]?.url || 'https://via.placeholder.com/60'}
+                          src={resolveImageUrl(p.images?.[0]?.url)}
                           alt={p.name}
+                          onError={handleImageError}
                           className="w-12 h-12 rounded object-cover border border-[#DCC8A9]"
                         />
                       </td>
@@ -510,36 +531,61 @@ export default function SellerProducts() {
                 {/* Image Upload or URL */}
                 <div>
                   <label className="font-medium text-[#5A3517] block mb-1">
-                    Product Image (Upload File or Image URL)
+                    Product Image (Upload Photo or Paste URL) *
                   </label>
                   <div className="flex gap-2">
                     <input
                       type="text"
-                      placeholder="https://..."
+                      placeholder="Upload photo or paste https://..."
                       value={formData.imageUrl}
                       onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
                       className="flex-1 p-2.5 bg-[#FAF4ED] border border-[#DCC8A9] rounded-lg text-[#5A3517] focus:outline-none"
                     />
-                    <label className="px-4 py-2.5 bg-[#F3CD97] hover:bg-[#E8BE82] text-[#5A3517] rounded-lg font-semibold cursor-pointer flex items-center gap-1.5 shrink-0">
+                    <label className="px-4 py-2.5 bg-[#F3CD97] hover:bg-[#E8BE82] text-[#5A3517] rounded-lg font-semibold cursor-pointer flex items-center gap-1.5 shrink-0 transition-colors">
                       <Upload className="w-4 h-4" />
-                      <span>{uploadingImage ? 'Uploading...' : 'Upload'}</span>
+                      <span>{uploadingImage ? 'Processing...' : 'Upload Photo'}</span>
                       <input
                         type="file"
                         accept="image/*,.jpeg,.jpg,.png,.webp,.gif,.avif,.heic,.heif,.svg,.bmp,.tiff,.tif,.jfif"
                         onChange={handleImageFileChange}
+                        disabled={uploadingImage}
                         className="hidden"
                       />
                     </label>
                   </div>
-                  {formData.imageUrl && (
-                    <div className="mt-2 flex items-center gap-2">
-                      <img
-                        src={formData.imageUrl}
-                        alt="Preview"
-                        className="w-12 h-12 rounded object-cover border border-[#DCC8A9]"
-                      />
-                      <span className="text-[10px] text-[#7A4D27]">Image preview loaded</span>
+
+                  {/* Image Preview Box */}
+                  {formData.imageUrl ? (
+                    <div className="mt-3 p-3 bg-[#FAF4ED] rounded-xl border border-[#DCC8A9] flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={resolveImageUrl(formData.imageUrl)}
+                          alt="Product Preview"
+                          onError={handleImageError}
+                          className="w-16 h-16 rounded-lg object-cover border border-[#C5A477] shadow-sm bg-white"
+                        />
+                        <div>
+                          <p className="text-xs font-semibold text-[#5A3517]">Image Loaded &amp; Ready</p>
+                          <p className="text-[10px] text-[#7A4D27]">
+                            {formData.imageUrl.startsWith('data:')
+                              ? 'Embedded high-res photo (saved securely in database)'
+                              : 'Linked image URL'}
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setFormData((prev) => ({ ...prev, imageUrl: '' }))}
+                        className="p-1.5 text-red-600 hover:text-red-800 hover:bg-red-50 rounded text-xs font-medium"
+                        title="Remove image"
+                      >
+                        Remove
+                      </button>
                     </div>
+                  ) : (
+                    <p className="mt-1 text-[11px] text-[#7A4D27]">
+                      Tip: Click "Upload Photo" to choose an image from your device, or paste any image link.
+                    </p>
                   )}
                 </div>
 

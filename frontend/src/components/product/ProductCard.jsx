@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Heart, ShoppingBag, Star, Sparkles } from '../common/Icons';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
+import { resolveImageUrl, handleImageError } from '../../utils/imageUtils';
 
 export default function ProductCard({ product }) {
   const { addToCart } = useCart();
@@ -11,8 +12,8 @@ export default function ProductCard({ product }) {
   if (!product) return null;
 
   const wishlisted = isInWishlist(product._id);
-  const primaryImage = product.images?.[0]?.url || 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80';
-  const secondaryImage = product.images?.[1]?.url || primaryImage;
+  const primaryImage = resolveImageUrl(product.images?.[0]?.url);
+  const secondaryImage = resolveImageUrl(product.images?.[1]?.url || product.images?.[0]?.url);
   const isOutOfStock = product.stock <= 0;
   const hasDiscount = product.discountPrice > 0 && product.discountPrice < product.price;
 
@@ -49,6 +50,7 @@ export default function ProductCard({ product }) {
         <img
           src={primaryImage}
           alt={product.name}
+          onError={handleImageError}
           className="w-full h-full object-cover object-center transition-all duration-700 group-hover:scale-105"
           loading="lazy"
         />

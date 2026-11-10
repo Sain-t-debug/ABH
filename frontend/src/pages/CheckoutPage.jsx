@@ -12,6 +12,7 @@ import {
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
+import { resolveImageUrl, handleImageError } from '../utils/imageUtils';
 
 export default function CheckoutPage() {
   const { cartItems, subtotal, shippingFee, total, clearCart } = useCart();
@@ -460,8 +461,9 @@ export default function CheckoutPage() {
                       className="flex items-center gap-3 text-xs"
                     >
                       <img
-                        src={product.images?.[0]?.url}
+                        src={resolveImageUrl(product.images?.[0]?.url)}
                         alt={product.name}
+                        onError={handleImageError}
                         className="w-12 h-12 rounded object-cover border border-[#DCC8A9]"
                       />
                       <div className="flex-1">

@@ -102,15 +102,38 @@ export const handleUpload = async (req, res, next) => {
       }
     }
 
-    // Local storage fallback
-    const localUrl = `/uploads/${req.file.filename}`;
-    res.status(200).json({
-      success: true,
-      provider: 'local',
-      url: localUrl,
-      public_id: req.file.filename,
-      message: 'Image saved locally (Cloudinary credentials not detected or skipped)'
-    });
+    // Fallback: convert file to persistent Base64 Data URI so images never vanish
+    // on ephemeral cloud hosts (Render, Heroku, etc.) and require no external storage setup.
+    try {
+      const fileBuffer = fs.readFileSync(req.file.path);
+      const mime = req.file.mimetype || 'image/jpeg';
+      const base64Uri = `data:${mime};base64,${fileBuffer.toString('base64')}`;
+
+      // Clean up temporary local disk file
+      try {
+        fs.unlinkSync(req.file.path);
+      } catch (_) {}
+
+      return res.status(200).json({
+        success: true,
+        provider: 'embedded',
+        url: base64Uri,
+        public_id: req.file.filename,
+        message: 'Image processed and securely embedded'
+      });
+    } catch (readErr) {
+      console.warn('Failed to embed image as data URI, using server URL:', readErr.message);
+      const protocol = req.headers['x-forwarded-proto'] || req.protocol || 'https';
+      const host = req.get('host');
+      const absoluteUrl = `${protocol}://${host}/uploads/${req.file.filename}`;
+      return res.status(200).json({
+        success: true,
+        provider: 'local',
+        url: absoluteUrl,
+        public_id: req.file.filename,
+        message: 'Image saved to local storage'
+      });
+    }
   } catch (error) {
     next(error);
   }

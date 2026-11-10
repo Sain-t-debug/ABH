@@ -10,6 +10,7 @@ import {
   Sparkles
 } from '../components/common/Icons';
 import { useCart } from '../context/CartContext';
+import { resolveImageUrl, handleImageError } from '../utils/imageUtils';
 
 export default function CartPage() {
   const {
@@ -87,9 +88,7 @@ export default function CartPage() {
               const unitPrice =
                 product.discountPrice > 0 ? product.discountPrice : product.price;
               const itemTotal = unitPrice * item.quantity;
-              const primaryImage =
-                product.images?.[0]?.url ||
-                'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=400&q=80';
+              const primaryImage = resolveImageUrl(product.images?.[0]?.url);
 
               return (
                 <div
@@ -101,6 +100,7 @@ export default function CartPage() {
                     <img
                       src={primaryImage}
                       alt={product.name}
+                      onError={handleImageError}
                       className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg object-cover border border-[#DCC8A9]"
                     />
                     <div>

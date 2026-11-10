@@ -65,8 +65,8 @@ app.use(
 );
 
 // Body parsers
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+app.use(express.json({ limit: '30mb' }));
+app.use(express.urlencoded({ extended: true, limit: '30mb' }));
 app.use(cookieParser());
 
 // Static folder for local uploads
@@ -120,7 +120,7 @@ const PORT = process.env.PORT || 5000;
 
 const ensureDefaultAccounts = async () => {
   try {
-    const sellerEmail = (process.env.SELLER_EMAIL || 'hibatullahi@gmail.com').toLowerCase().trim();
+    const sellerEmail = (process.env.SELLER_EMAIL || 'adornebyheeba@gmail.com').toLowerCase().trim();
     const sellerPassword = process.env.SELLER_PASSWORD || 'HeebaJewelry2026';
 
     let seller = await User.findOne({ email: sellerEmail });
@@ -130,25 +130,18 @@ const ensureDefaultAccounts = async () => {
         email: sellerEmail,
         password: sellerPassword,
         role: 'seller',
-        phone: process.env.SELLER_PHONE || '+2347064226765'
+        phone: process.env.SELLER_PHONE || '+2347064226765',
+        shippingAddress: {
+          street: 'Adorne By Heeba',
+          city: 'Osogbo',
+          state: 'Osun',
+          country: 'Nigeria'
+        }
       });
       console.log(`[Init] Ensured sole seller account: ${sellerEmail}`);
     } else if (seller.role !== 'seller') {
       seller.role = 'seller';
       await seller.save();
-    }
-
-    const demoCustomerEmail = 'customer@example.com';
-    let demoCust = await User.findOne({ email: demoCustomerEmail });
-    if (!demoCust) {
-      await User.create({
-        name: 'Amina Al-Mansoor',
-        email: demoCustomerEmail,
-        password: 'CustomerPass123!',
-        role: 'customer',
-        phone: '+234 809 111 2233'
-      });
-      console.log(`[Init] Ensured demo customer account: ${demoCustomerEmail}`);
     }
   } catch (err) {
     console.warn(`[Init] ensureDefaultAccounts note: ${err.message}`);

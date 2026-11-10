@@ -102,7 +102,7 @@ export default function ReviewsSection() {
           </div>
         ) : (
           <div className="text-center py-10 bg-[#FAF4ED] rounded-xl border border-[#DCC8A9]">
-            <p className="text-sm text-[#7A4D27]">Customer reviews are being verified by our concierge.</p>
+            <p className="text-sm text-[#7A4D27]">Customer reviews are being verified by Their Adorne Experience.</p>
           </div>
         )}
       </div>

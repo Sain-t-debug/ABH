@@ -14,7 +14,7 @@ export default function ContactPage() {
     name: '',
     email: '',
     phone: '',
-    subject: 'General Concierge Inquiry',
+    subject: 'General Adorne Inquiry',
     message: ''
   });
   const [submitted, setSubmitted] = useState(false);
@@ -32,7 +32,7 @@ export default function ContactPage() {
             Client Relations
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl text-[#5A3517] font-normal">
-            Boutique Concierge &amp; Inquiries
+            Boutique Contact &amp; Inquiries
           </h1>
           <div className="w-16 h-0.5 bg-[#C5A477] mx-auto mt-4 mb-3" />
           <p className="text-sm text-[#7A4D27] font-light">
@@ -52,8 +52,8 @@ export default function ContactPage() {
                 <li className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 text-[#C5A477] shrink-0 mt-0.5" />
                   <div>
-                    <span className="font-bold text-[#5A3517] block">Lagos Boutique</span>
-                    <span>Victoria Island Showroom, Lagos, Nigeria</span>
+                    <span className="font-bold text-[#5A3517] block">Osogbo Boutique</span>
+                    <span>Osogbo, Osun State, Nigeria</span>
                   </div>
                 </li>
 
@@ -61,8 +61,8 @@ export default function ContactPage() {
                   <Mail className="w-5 h-5 text-[#C5A477] shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold text-[#5A3517] block">Direct Email</span>
-                    <a href="mailto:concierge@adornebyheeba.com" className="hover:text-[#E98B50]">
-                      concierge@adornebyheeba.com
+                    <a href="mailto:adornebyheeba@gmail.com" className="hover:text-[#E98B50]">
+                      adornebyheeba@gmail.com
                     </a>
                   </div>
                 </li>
@@ -71,8 +71,8 @@ export default function ContactPage() {
                   <Phone className="w-5 h-5 text-[#C5A477] shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold text-[#5A3517] block">Phone &amp; VIP Line</span>
-                    <a href="tel:+2348123456789" className="hover:text-[#E98B50]">
-                      +234 (0) 812 345 6789
+                    <a href="tel:+2347064226765" className="hover:text-[#E98B50]">
+                      +234 706 422 6765
                     </a>
                   </div>
                 </li>
@@ -80,13 +80,13 @@ export default function ContactPage() {
 
               <div className="pt-4 border-t border-[#DCC8A9]">
                 <a
-                  href="https://wa.me/2348123456789"
+                  href="https://wa.me/2347064226765"
                   target="_blank"
                   rel="noreferrer"
                   className="w-full py-3 bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold text-xs tracking-wider uppercase rounded-lg shadow transition-all flex items-center justify-center gap-2"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>Chat on WhatsApp Concierge</span>
+                  <span>Chat on WhatsApp </span>
                 </a>
               </div>
             </div>
@@ -115,7 +115,7 @@ export default function ContactPage() {
                   <CheckCircle className="w-12 h-12 text-emerald-600 mx-auto" />
                   <h3 className="font-serif text-xl text-[#5A3517]">Message Received</h3>
                   <p className="text-xs text-[#7A4D27] max-w-sm mx-auto">
-                    Thank you for reaching out to ADORNE BY HEEBA. Our boutique concierge will respond to your inquiry promptly.
+                    Thank you for reaching out to ADORNE BY HEEBA. Our boutique Manager will respond to your inquiry promptly.
                   </p>
                 </div>
               ) : (
@@ -151,7 +151,7 @@ export default function ContactPage() {
                       <label className="font-medium text-[#5A3517] block mb-1">Phone Number</label>
                       <input
                         type="tel"
-                        placeholder="+234 812 345 6789"
+                        placeholder="+234 706 422 6765"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         className="w-full p-2.5 bg-[#FAF4ED] border border-[#DCC8A9] rounded-lg text-[#5A3517] focus:outline-none focus:border-[#C5A477]"
@@ -165,10 +165,10 @@ export default function ContactPage() {
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                         className="w-full p-2.5 bg-[#FAF4ED] border border-[#DCC8A9] rounded-lg text-[#5A3517] focus:outline-none focus:border-[#C5A477]"
                       >
-                        <option value="General Concierge Inquiry">General Concierge Inquiry</option>
+                        <option value="General Concierge Inquiry">General  Inquiry</option>
                         <option value="Bridal Suite Consultation">Bridal Suite Consultation</option>
                         <option value="Offline Bank Transfer Verification">Offline Bank Transfer Verification</option>
-                        <option value="Custom Sizing / Engraving">Custom Sizing / Engraving</option>
+                        {/* <option value="Custom Sizing / Engraving">Custom Sizing / Engraving</option> */}
                       </select>
                     </div>
                   </div>

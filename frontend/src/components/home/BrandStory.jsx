@@ -64,7 +64,7 @@ export default function BrandStory() {
               </div>
               <div className="p-4 bg-[#FFF9F1] rounded-lg border border-[#DCC8A9]/80 shadow-sm">
                 <span className="font-serif text-base font-semibold text-[#5A3517] block mb-1">White-Glove Care</span>
-                <span className="text-xs text-[#7A4D27] leading-snug block">Personal concierge verification for every single bank transfer order.</span>
+                <span className="text-xs text-[#7A4D27] leading-snug block">Personalized verification for every single bank transfer order.</span>
               </div>
             </div>
           </div>

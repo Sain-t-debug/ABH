@@ -266,7 +266,7 @@ export default function CheckoutPage() {
         {/* Header */}
         <div className="mb-8 pb-4 border-b border-[#DCC8A9]/60">
           <p className="text-xs uppercase tracking-[0.25em] font-semibold text-[#C5A477] mb-1">
-            Boutique Concierge Checkout
+             Checkout
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl text-[#5A3517]">
             Complete Your Order
@@ -328,7 +328,7 @@ export default function CheckoutPage() {
                     type="tel"
                     name="phone"
                     required
-                    placeholder="e.g. +234 812 345 6789"
+                    placeholder="e.g. +234 706 422 6765"
                     value={formData.phone}
                     onChange={handleChange}
                     className="w-full p-2.5 bg-[#FAF4ED] border border-[#DCC8A9] rounded-lg text-[#5A3517] focus:outline-none focus:border-[#C5A477]"
@@ -373,7 +373,7 @@ export default function CheckoutPage() {
                     type="text"
                     name="city"
                     required
-                    placeholder="e.g. Lekki / Victoria Island"
+                    placeholder="e.g. Osogbo / Osun"
                     value={formData.city}
                     onChange={handleChange}
                     className="w-full p-2.5 bg-[#FAF4ED] border border-[#DCC8A9] rounded-lg text-[#5A3517] focus:outline-none focus:border-[#C5A477]"

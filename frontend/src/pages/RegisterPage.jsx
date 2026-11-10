@@ -65,7 +65,7 @@ export default function RegisterPage() {
               Create Customer Account
             </h1>
             <p className="text-xs text-[#7A4D27] font-light">
-              Join the ADORNE Circle to save your favorite jewelry, track orders, and experience personalized concierge care.
+              Join the ADORNE Circle to save your favorite jewelry, track orders, and experience personalized Adorne care.
             </p>
           </div>
 
@@ -143,7 +143,7 @@ export default function RegisterPage() {
                     type="tel"
                     name="phone"
                     required
-                    placeholder="+234 812 345 6789"
+                    placeholder="+234 706 422 6765"
                     value={formData.phone}
                     onChange={handleChange}
                     className="w-full pl-9 pr-3 py-2 bg-[#FAF4ED] border border-[#DCC8A9] rounded-lg text-[#5A3517] focus:outline-none focus:border-[#C5A477]"

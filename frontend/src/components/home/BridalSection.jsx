@@ -61,15 +61,15 @@ export default function BridalSection() {
             <ul className="space-y-3 text-sm text-[#FAF4ED]/90 pt-2">
               <li className="flex items-center gap-3">
                 <div className="w-2 h-2 rounded-full bg-[#F3CD97]" />
-                <span>Hand-set cushion and teardrop cubic zirconia cuts</span>
+                <span>Bridal Jewelry Set</span>
               </li>
               <li className="flex items-center gap-3">
                 <div className="w-2 h-2 rounded-full bg-[#F3CD97]" />
-                <span>Natural grade-A freshwater baroque pearl accents</span>
+                <span>Bridal Hair Accessory</span>
               </li>
               <li className="flex items-center gap-3">
                 <div className="w-2 h-2 rounded-full bg-[#F3CD97]" />
-                <span>Dedicated bridal concierge consultation &amp; custom sizing</span>
+                <span>Bridal Fragrance</span>
               </li>
             </ul>
 

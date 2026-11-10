@@ -74,7 +74,7 @@ export default function Footer() {
                 <Instagram className="w-4 h-4" />
               </a>
               <a
-                href="https://wa.me/2348123456789"
+                href="https://wa.me/2347064226765"
                 target="_blank"
                 rel="noreferrer"
                 className="w-9 h-9 rounded-full bg-[#FAF4ED]/10 flex items-center justify-center text-[#F3CD97] hover:bg-[#F3CD97] hover:text-[#5A3517] transition-all"
@@ -144,23 +144,23 @@ export default function Footer() {
           {/* Contact Details & Newsletter */}
           <div className="space-y-4">
             <h4 className="text-xs uppercase tracking-[0.25em] font-semibold text-[#C5A477] mb-4">
-              Boutique Concierge
+              Boutique Contact
             </h4>
             <ul className="space-y-3 text-sm text-[#FAF4ED]/80">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#C5A477] shrink-0 mt-0.5" />
-                <span>Victoria Island Boutique, Lagos, Nigeria</span>
+                <span>Osogbo, Osun State, Nigeria</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#C5A477] shrink-0" />
-                <a href="mailto:concierge@adornebyheeba.com" className="hover:text-[#F3CD97]">
-                  concierge@adornebyheeba.com
+                <a href="mailto:adornebyheeba@gmail.com" className="hover:text-[#F3CD97]">
+                  adornebyheeba@gmail.com
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#C5A477] shrink-0" />
-                <a href="tel:+2348123456789" className="hover:text-[#F3CD97]">
-                  +234 (0) 812 345 6789
+                <a href="tel:+2347064226765" className="hover:text-[#F3CD97]">
+                  +234 706 422 6765
                 </a>
               </li>
             </ul>

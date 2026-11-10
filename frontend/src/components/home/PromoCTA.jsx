@@ -33,7 +33,7 @@ export default function PromoCTA() {
             to="/contact"
             className="w-full sm:w-auto px-5 sm:px-9 py-3.5 sm:py-4 bg-transparent hover:bg-[#FFF9F1] text-[#5A3517] border border-[#5A3517]/40 hover:border-[#5A3517] font-semibold text-[11px] sm:text-xs tracking-[0.12em] sm:tracking-[0.2em] uppercase rounded transition-all duration-300 text-center"
           >
-            CONCIERGE INQUIRY
+            Contact INQUIRY
           </Link>
         </div>
 

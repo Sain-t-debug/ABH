@@ -443,15 +443,15 @@ const seedData = async () => {
       storeName: 'ADORNE BY HEEBA',
       tagline: 'Elegant Accessories for Every You',
       supportingText: 'Timeless pieces that add a touch of elegance to your everyday and special moments.',
-      contactEmail: 'concierge@adornebyheeba.com',
-      contactPhone: '+234 (0) 812 345 6789',
-      address: 'Victoria Island Boutique, Lagos, Nigeria',
+      contactEmail: 'adornebyheeba@gmail.com',
+      contactPhone: '+2347064226765',
+      address: 'Osogbo, Osun State, Nigeria',
       offlinePaymentConfig: {
         bankName: 'Guaranty Trust Bank (GTBank)',
         accountNumber: '0123456789',
         accountName: 'ADORNE BY HEEBA ENTERPRISES',
         instructions:
-          'Please complete a direct bank transfer using your generated Order Reference (e.g. ABH-XXXXXX) as the payment description/memo. Our concierge team reviews bank incoming transfers hourly and will immediately approve your order upon receipt.'
+          'Please complete a direct bank transfer using your generated Order Reference (e.g. ABH-XXXXXX) as the payment description/memo. Our Adorne team reviews bank incoming transfers hourly and will immediately approve your order upon receipt.'
       },
       announcementBar: '✨ Complimentary Luxury Gift Box & Polishing Cloth with Every Order | Nationwide Express Dispatch',
       standardShippingFee: 2500,
@@ -474,63 +474,53 @@ const seedData = async () => {
     console.log(`✓ Seeded ${insertedProducts.length} premium jewelry products`);
 
     // 3. Seed Authorized Seller Account
-    const sellerEmail = process.env.SELLER_EMAIL || 'heeba@adornebyheeba.com';
-    let seller = await User.findOne({ email: sellerEmail.toLowerCase() });
+    const sellerEmail = (process.env.SELLER_EMAIL || 'adornebyheeba@gmail.com').toLowerCase();
+    let seller = await User.findOne({ email: sellerEmail });
     if (!seller) {
       seller = await User.create({
         name: 'Heeba (Store Owner)',
-        email: sellerEmail.toLowerCase(),
-        password: process.env.SELLER_PASSWORD || 'HeebaJewelry2026!',
+        email: sellerEmail,
+        password: process.env.SELLER_PASSWORD || 'HeebaJewelry2026',
         role: 'seller',
-        phone: '+234 812 345 6789',
+        phone: process.env.SELLER_PHONE || '+2347064226765',
         shippingAddress: {
-          street: 'Victoria Island Boutique',
-          city: 'Lagos',
-          state: 'Lagos',
+          street: 'Adorne By Heeba',
+          city: 'Osogbo',
+          state: 'Osun',
           country: 'Nigeria'
         }
       });
       console.log(`✓ Created authorized seller account: ${sellerEmail}`);
     } else {
       seller.role = 'seller';
+      seller.phone = process.env.SELLER_PHONE || '+2347064226765';
+      seller.shippingAddress = {
+        street: 'Adorne By Heeba',
+        city: 'Osogbo',
+        state: 'Osun',
+        country: 'Nigeria'
+      };
       await seller.save();
       console.log(`✓ Confirmed authorized seller account: ${sellerEmail}`);
     }
 
-    // 4. Seed Demo Customer Account
-    const customerEmail = 'customer@example.com';
-    let customer = await User.findOne({ email: customerEmail });
-    if (!customer) {
-      customer = await User.create({
-        name: 'Amina Al-Mansoor',
-        email: customerEmail,
-        password: 'CustomerPass123!',
-        role: 'customer',
-        phone: '+234 809 111 2233',
-        shippingAddress: {
-          street: '14 Admiralty Way, Lekki Phase 1',
-          city: 'Lekki',
-          state: 'Lagos',
-          country: 'Nigeria'
-        }
-      });
-      console.log(`✓ Created demo customer account: ${customerEmail}`);
-    }
+    // 4. Ensure demo customer accounts are cleaned up
+    await User.deleteMany({ email: 'customer@example.com' });
 
     // 5. Seed Approved Customer Reviews
     await Review.deleteMany({});
     const reviewsData = [
       {
         product: insertedProducts[0]._id, // Aurelia Solitaire
-        user: customer._id,
+        user: seller._id,
         rating: 5,
         title: 'Breathtaking brilliance and weight!',
-        comment: 'I wore this to a wedding reception in Ikoyi and received endless compliments. The gold finish looks identical to solid 18K gold and the stone clarity is unreal.',
+        comment: 'I wore this to a special reception and received endless compliments. The gold finish looks identical to solid 18K gold and the stone clarity is unreal.',
         status: 'approved'
       },
       {
         product: insertedProducts[3]._id, // Cleo Hoops
-        user: customer._id,
+        user: seller._id,
         rating: 5,
         title: 'Perfect everyday luxury',
         comment: 'So lightweight that I forget I am wearing them, but so bold that they elevate even a plain white linen shirt. The packaging was stunning as well.',
@@ -538,15 +528,15 @@ const seedData = async () => {
       },
       {
         product: insertedProducts[6]._id, // Herringbone choker
-        user: customer._id,
+        user: seller._id,
         rating: 5,
         title: 'Smooth as silk on the skin',
-        comment: 'Zero kinking or hair-pulling. The bank transfer checkout process was straightforward and Heeba verified my payment within 15 minutes of sending receipt.',
+        comment: 'Zero kinking or hair-pulling. The bank transfer checkout process was straightforward and payment was verified promptly.',
         status: 'approved'
       },
       {
         product: insertedProducts[13]._id, // Noor bridal suite
-        user: customer._id,
+        user: seller._id,
         rating: 5,
         title: 'Made my bridal entrance unforgettable',
         comment: 'Words cannot describe how majestic this suite looked under banquet hall chandeliers. Worth every single Naira. Truly bespoke craftsmanship!',

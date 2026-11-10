@@ -61,7 +61,7 @@ export default function AboutPage() {
             </div>
             <h3 className="font-serif text-lg font-semibold text-[#5A3517] mb-2">Direct Trust Workflow</h3>
             <p className="text-xs text-[#7A4D27] leading-relaxed">
-              We operate exclusively through verified offline bank transfers, providing personal concierge attention to every order.
+              We operate exclusively through verified offline bank transfers, providing personal  attention to every order.
             </p>
           </div>
 

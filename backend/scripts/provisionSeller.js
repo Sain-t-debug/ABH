@@ -16,10 +16,10 @@ const provisionSeller = async () => {
     // database used by the running API, so require a persistent instance.
     await connectDB({ allowMemoryFallback: false });
 
-    const sellerEmail = process.env.SELLER_EMAIL || 'heeba@adornebyheeba.com';
-    const sellerPassword = process.env.SELLER_PASSWORD || 'HeebaJewelry2026!';
+    const sellerEmail = process.env.SELLER_EMAIL || 'adornebyheeba@gmail.com';
+    const sellerPassword = process.env.SELLER_PASSWORD || 'HeebaJewelry2026';
     const sellerName = process.env.SELLER_NAME || 'Heeba (Store Owner)';
-    const sellerPhone = process.env.SELLER_PHONE || '+234 812 345 6789';
+    const sellerPhone = process.env.SELLER_PHONE || '+2347064226765';
 
     if (!sellerEmail || !sellerPassword) {
       console.error('Error: SELLER_EMAIL and SELLER_PASSWORD must be configured in .env or passed as environment variables.');
@@ -44,7 +44,7 @@ const provisionSeller = async () => {
         phone: sellerPhone,
         shippingAddress: {
           street: 'Adorne By Heeba',
-          city: 'Osobo',
+          city: 'Osogbo',
           state: 'Osun',
           country: 'Nigeria'
         }

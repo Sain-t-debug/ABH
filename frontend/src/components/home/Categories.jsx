@@ -56,7 +56,7 @@ export default function Categories() {
       tagline: 'Artisanal Scents & Extrait',
       icon: PerfumeIcon,
       path: '/shop?category=Perfumes',
-      badge: 'Haute'
+     
     },
     {
       name: 'More Accessories',
@@ -79,7 +79,7 @@ export default function Categories() {
           </h2>
           <div className="w-16 h-0.5 bg-[#C5A477] mx-auto mt-4 mb-3" />
           <p className="text-sm text-[#7A4D27] font-light">
-            Explore our handcrafted collections crafted for every occasion, from subtle daily accents to showstopping bridal suites.
+            Explore our collections crafted for every occasion, from subtle daily accents to showstopping bridal suites.
           </p>
         </div>
 

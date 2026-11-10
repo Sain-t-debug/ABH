@@ -119,7 +119,7 @@ export default function ProductDetailPage() {
       if (res.success) {
         setReviewMessage({
           type: 'success',
-          text: 'Thank you! Your review has been submitted for moderation and will appear once approved by our concierge.'
+          text: 'Thank you! Your review has been submitted for moderation and will appear once approved by Heeba.'
         });
         setReviewTitle('');
         setReviewComment('');
@@ -358,7 +358,7 @@ export default function ProductDetailPage() {
               <div className="mt-4 p-3.5 bg-[#FAF4ED] rounded-xl border border-[#DCC8A9] flex items-center gap-3 text-xs text-[#7A4D27]">
                 <ShieldCheck className="w-5 h-5 text-[#C5A477] shrink-0" />
                 <span>
-                  <strong>Verified Offline Payment:</strong> Complete order &bull; Pay securely via Nigerian Bank Transfer &bull; Verified manually by store concierge before dispatch.
+                  <strong>Verified Offline Payment:</strong> Complete order &bull; Pay securely via Nigerian Bank Transfer &bull; Verified manually by Heeba before dispatch.
                 </span>
               </div>
             </div>

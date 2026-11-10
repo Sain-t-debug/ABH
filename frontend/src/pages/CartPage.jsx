@@ -66,7 +66,7 @@ export default function CartPage() {
               Your Shopping Bag
             </h1>
             <p className="text-xs text-[#7A4D27] mt-1 font-light">
-              {itemCount} {itemCount === 1 ? 'item' : 'items'} ready for concierge processing
+              {itemCount} {itemCount === 1 ? 'item' : 'items'} ready for Order processing
             </p>
           </div>
 

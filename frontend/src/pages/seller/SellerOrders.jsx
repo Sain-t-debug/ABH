@@ -94,7 +94,7 @@ export default function SellerOrders() {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 border-b border-[#DCC8A9] gap-4">
           <div>
             <p className="text-xs uppercase tracking-[0.25em] font-semibold text-[#C5A477]">
-              Concierge Order Desk
+              Adorne Order Desk
             </p>
             <h1 className="font-serif text-3xl text-[#5A3517]">
               Customer Orders &amp; Offline Payments

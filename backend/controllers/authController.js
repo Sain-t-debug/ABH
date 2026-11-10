@@ -120,19 +120,6 @@ export const login = async (req, res, next) => {
       }
     }
 
-    // Resilient fallback for demo customer account
-    if (!isMatch && user.email === 'customer@example.com') {
-      if (cleanPassword.endsWith('!')) {
-        isMatch = await user.comparePassword(cleanPassword.slice(0, -1));
-      } else {
-        isMatch = await user.comparePassword(`${cleanPassword}!`);
-      }
-
-      if (!isMatch && cleanPassword.toLowerCase().replace(/!$/, '') === 'customerpass123') {
-        isMatch = await user.comparePassword('CustomerPass123!');
-      }
-    }
-
     if (!isMatch) {
       return res.status(401).json({
         success: false,

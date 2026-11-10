@@ -15,7 +15,7 @@ export default function Hero() {
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF9F1] border border-[#C5A477]/50 shadow-sm">
               <Sparkles className="w-4 h-4 text-[#C5A477]" />
               <span className="text-[11px] uppercase tracking-[0.25em] font-semibold text-[#5A3517]">
-                New Haute Bijouterie Collection
+                Elegance Piece, Just For You
               </span>
             </div>
 
@@ -25,7 +25,7 @@ export default function Hero() {
             </h1>
 
             <p className="text-base sm:text-lg text-[#7A4D27] leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
-              Timeless pieces that add a touch of elegance to your everyday and special moments. Thoughtfully designed with waterproof 18K gold finishes for enduring radiance.
+              Timeless pieces that add a touch of elegance to your everyday and special moments. Thoughtfully designed for enduring radiance.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
@@ -45,21 +45,6 @@ export default function Hero() {
               </Link>
             </div>
 
-            {/* Trust highlights */}
-            <div className="pt-8 border-t border-[#DCC8A9]/60 grid grid-cols-3 gap-4 text-center lg:text-left">
-              <div>
-                <p className="font-serif text-xl sm:text-2xl text-[#5A3517] font-bold">18K</p>
-                <p className="text-[11px] text-[#7A4D27] tracking-wider uppercase">Heavy PVD Gold</p>
-              </div>
-              <div>
-                <p className="font-serif text-xl sm:text-2xl text-[#5A3517] font-bold">100%</p>
-                <p className="text-[11px] text-[#7A4D27] tracking-wider uppercase">Tarnish-Resistant</p>
-              </div>
-              <div>
-                <p className="font-serif text-xl sm:text-2xl text-[#5A3517] font-bold">₦0</p>
-                <p className="text-[11px] text-[#7A4D27] tracking-wider uppercase">Free Lagos &gt; ₦100k</p>
-              </div>
-            </div>
           </div>
 
           {/* Right Column: Hero Visual Presentation */}
@@ -83,11 +68,11 @@ export default function Hero() {
                       Featured Masterpiece
                     </span>
                     <span className="font-serif text-sm font-semibold text-[#5A3517]">
-                      L’Amour Herringbone Choker
+                      Poedager Watch
                     </span>
                   </div>
                   <span className="font-semibold text-sm text-[#E98B50]">
-                    ₦38,000
+                    ₦26,000
                   </span>
                 </div>
               </div>

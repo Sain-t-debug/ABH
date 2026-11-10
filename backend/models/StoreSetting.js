@@ -17,15 +17,15 @@ const storeSettingSchema = new mongoose.Schema(
     },
     contactEmail: {
       type: String,
-      default: 'concierge@adornebyheeba.com'
+      default: 'adornebyheeba@gmail.com'
     },
     contactPhone: {
       type: String,
-      default: '+234 (0) 812 345 6789'
+      default: '+2347064226765'
     },
     whatsappNumber: {
       type: String,
-      default: '+2348123456789'
+      default: '+2347064226765'
     },
     instagramHandle: {
       type: String,
@@ -33,7 +33,7 @@ const storeSettingSchema = new mongoose.Schema(
     },
     address: {
       type: String,
-      default: 'Victoria Island Boutique, Lagos, Nigeria'
+      default: 'Osogbo, Osun State, Nigeria'
     },
     offlinePaymentConfig: {
       bankName: {

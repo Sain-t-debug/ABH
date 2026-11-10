@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import LotusLogo from '../components/common/LotusLogo';
-import { ArrowRight, Lock, Mail, AlertCircle, Eye, ShieldCheck, User } from '../components/common/Icons';
+import { ArrowRight, Lock, Mail, AlertCircle, Eye, ShieldCheck } from '../components/common/Icons';
 import { useAuth } from '../context/AuthContext';
 
 export default function LoginPage() {
@@ -17,14 +17,8 @@ export default function LoginPage() {
   const redirect = searchParams.get('redirect') || '/profile';
 
   const fillAdmin = () => {
-    setEmail('hibatullahi@gmail.com');
+    setEmail('adornebyheeba@gmail.com');
     setPassword('HeebaJewelry2026');
-    setErrorMsg(null);
-  };
-
-  const fillCustomer = () => {
-    setEmail('customer@example.com');
-    setPassword('CustomerPass123!');
     setErrorMsg(null);
   };
 
@@ -57,33 +51,24 @@ export default function LoginPage() {
               Welcome Back
             </h1>
             <p className="text-xs text-[#7A4D27] font-light">
-              Sign in to manage your orders, wishlist, and boutique concierge privileges.
+              Sign in to manage your orders, wishlist, and adorne privileges.
             </p>
           </div>
 
-          {/* Quick One-Click Credential Buttons */}
+          {/* Quick One-Click Credential Button */}
           <div className="p-3 bg-[#FAF4ED] rounded-xl border border-[#DCC8A9]/80 space-y-2">
             <p className="text-[10px] font-bold uppercase tracking-wider text-[#C5A477] text-center">
               Quick Sign-In Autofill
             </p>
-            <div className="grid grid-cols-2 gap-2">
+            <div>
               <button
                 type="button"
                 onClick={fillAdmin}
-                className="py-1.5 px-2 bg-[#FFF9F1] hover:bg-[#F3CD97]/30 border border-[#C5A477] rounded text-[11px] font-semibold text-[#5A3517] flex items-center justify-center gap-1 transition-colors"
+                className="w-full py-1.5 px-2 bg-[#FFF9F1] hover:bg-[#F3CD97]/30 border border-[#C5A477] rounded text-[11px] font-semibold text-[#5A3517] flex items-center justify-center gap-1.5 transition-colors"
                 title="Autofill Admin / Seller credentials"
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-[#E98B50]" />
-                <span>Admin (Heeba)</span>
-              </button>
-              <button
-                type="button"
-                onClick={fillCustomer}
-                className="py-1.5 px-2 bg-[#FFF9F1] hover:bg-[#F3CD97]/30 border border-[#DCC8A9] rounded text-[11px] font-semibold text-[#5A3517] flex items-center justify-center gap-1 transition-colors"
-                title="Autofill Customer demo credentials"
-              >
-                <User className="w-3.5 h-3.5 text-[#C5A477]" />
-                <span>Demo Customer</span>
+                <span>Admin / Store Owner (Heeba)</span>
               </button>
             </div>
           </div>

@@ -21,17 +21,17 @@ const DEFAULT_FEATURED_PRODUCTS = [
   },
   {
     _id: 'prod-gold-collection',
-    name: 'Everyday Minimalist 18K Gold Suite',
+    name: 'Everyday Minimalist Gold Suite',
     category: 'Necklaces',
     price: 54000,
     discountPrice: 48000,
     stock: 12,
-    materials: ['18K Thick PVD Gold Plating', '316L Stainless Steel', 'Waterproof & Non-Tarnish'],
+    materials: ['Polished Gold Plating', '316L Stainless Steel', 'Hypoallergenic'],
     sizes: ['Complete 5-Piece Suite'],
     isFeatured: true,
     isNewArrival: true,
     isBridal: false,
-    images: [{ url: '/images/products/gold-jewelry-collection.jpg', alt: 'Everyday Minimalist 18K Gold Suite' }]
+    images: [{ url: '/images/products/gold-jewelry-collection.jpg', alt: 'Everyday Minimalist Gold Suite' }]
   },
   {
     _id: 'prod-bridal-suite',
@@ -40,7 +40,7 @@ const DEFAULT_FEATURED_PRODUCTS = [
     price: 65000,
     discountPrice: 58000,
     stock: 6,
-    materials: ['Marquise Cut Crystals', 'Cultured Freshwater Pearls', '18K Gold Plated Wire & Bangle'],
+    materials: ['Marquise Cut Crystals', 'Cultured Freshwater Pearls', 'Gold Plated Wire & Bangle'],
     sizes: ['Full Bridal Set'],
     isFeatured: true,
     isNewArrival: true,
@@ -54,7 +54,7 @@ const DEFAULT_FEATURED_PRODUCTS = [
     price: 28500,
     discountPrice: 25000,
     stock: 15,
-    materials: ['18K Yellow Gold Plating', 'Micro-Pavé Cubic Zirconia Crystals', 'Textured Bow Gift Box'],
+    materials: ['Yellow Gold Plating', 'Micro-Pavé Cubic Zirconia Crystals', 'Textured Bow Gift Box'],
     sizes: ['45cm Adjustable Chain'],
     isFeatured: true,
     isNewArrival: true,

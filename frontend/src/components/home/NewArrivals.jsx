@@ -12,7 +12,7 @@ const DEFAULT_NEW_ARRIVALS = [
     price: 28500,
     discountPrice: 25000,
     stock: 15,
-    materials: ['18K Yellow Gold Plating', 'Micro-Pavé Cubic Zirconia Crystals', 'Textured Bow Gift Box'],
+    materials: ['Yellow Gold Plating', 'Micro-Pavé Cubic Zirconia Crystals', 'Textured Bow Gift Box'],
     sizes: ['45cm Adjustable Chain'],
     isFeatured: true,
     isNewArrival: true,

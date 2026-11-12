@@ -13,16 +13,16 @@ export default function CollectionsPage() {
       price: '₦42,000'
     },
     {
-      title: 'Everyday Minimalist 18K Gold Suite',
-      description: 'Complete 5-piece tarnish-resistant gold jewelry suite: round disc pendant necklace, golden orb studs, classic polished gold band, huggie hoops, and satellite beaded bracelet. 100% waterproof and hypoallergenic.',
+      title: 'Everyday Minimalist Gold Suite',
+      description: 'Complete 5-piece gold jewelry suite: round disc pendant necklace, golden orb studs, classic polished gold band, huggie hoops, and satellite beaded bracelet. Hypoallergenic and beautifully finished.',
       image: '/images/products/gold-jewelry-collection.jpg',
       link: '/shop?category=Necklaces',
-      tag: '18K Gold Essentials',
+      tag: 'Gold Essentials',
       price: '₦48,000'
     },
     {
       title: 'Bridal Marquise Crystal Comb & Pearl Suite',
-      description: 'Regal bridal set featuring a sparkling marquise crystal leaf hair vine comb, paired with a layered freshwater pearl choker, brilliant solitaire studs, and sleek 18K gold bangle for unforgettable wedding elegance.',
+      description: 'Regal bridal set featuring a sparkling marquise crystal leaf hair vine comb, paired with a layered freshwater pearl choker, brilliant solitaire studs, and sleek gold bangle for unforgettable wedding elegance.',
       image: '/images/products/bridal-comb-pearl-suite.jpg',
       link: '/shop?category=Bridal+Collection',
       tag: 'Haute Bridal Suite',
@@ -30,7 +30,7 @@ export default function CollectionsPage() {
     },
     {
       title: 'Spiral Pavé Crystal Pendant in Signature Gift Box',
-      description: 'Mesmerizing spiral swirl pendant handset with shimmering pavé cubic zirconia crystals on an 18K gold chain, presented in an embossed cream gift box with a luxurious champagne satin bow.',
+      description: 'Mesmerizing spiral swirl pendant handset with shimmering pavé cubic zirconia crystals on an adjustable gold chain, presented in an embossed cream gift box with a luxurious champagne satin bow.',
       image: '/images/products/spiral-pendant-necklace.jpg',
       link: '/shop?category=Necklaces',
       tag: 'Gifting Masterpiece',

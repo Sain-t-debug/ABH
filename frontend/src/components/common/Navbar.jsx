@@ -11,7 +11,9 @@ import {
   Sparkles,
   ShieldCheck,
   LogOut,
-  PackageCheck
+  PackageCheck,
+  ArrowRight,
+  Phone
 } from './Icons';
 import LotusLogo from './LotusLogo';
 import { useAuth } from '../../context/AuthContext';
@@ -78,11 +80,24 @@ export default function Navbar() {
     setSearchOpen(false);
   }, [location.pathname]);
 
+  // Lock body scroll when mobile menu drawer is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
+
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     if (searchQuery.trim()) {
       navigate(`/shop?search=${encodeURIComponent(searchQuery.trim())}`);
       setSearchOpen(false);
+      setMobileMenuOpen(false);
       setSearchQuery('');
     }
   };
@@ -115,15 +130,30 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-1 sm:gap-4">
-            {/* Mobile menu button */}
+            {/* Rebuilt Hamburger Menu Button */}
             <div className="flex items-center lg:hidden shrink-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-1.5 -ml-1 text-[#5A3517] hover:text-[#E98B50] focus:outline-none"
-                aria-label="Toggle menu"
+                className="w-10 h-10 rounded-full flex flex-col items-center justify-center gap-1 text-[#5A3517] hover:text-[#E98B50] hover:bg-[#F3CD97]/30 active:scale-95 transition-all focus:outline-none"
+                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={mobileMenuOpen}
               >
-                {mobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
+                <span
+                  className={`block h-[2px] w-5 bg-current rounded-full transition-all duration-300 origin-center ${
+                    mobileMenuOpen ? 'rotate-45 translate-y-[6px]' : ''
+                  }`}
+                />
+                <span
+                  className={`block h-[2px] w-5 bg-current rounded-full transition-all duration-200 ${
+                    mobileMenuOpen ? 'opacity-0 scale-x-0' : 'opacity-100'
+                  }`}
+                />
+                <span
+                  className={`block h-[2px] w-5 bg-current rounded-full transition-all duration-300 origin-center ${
+                    mobileMenuOpen ? '-rotate-45 -translate-y-[6px]' : ''
+                  }`}
+                />
               </button>
             </div>
 
@@ -314,80 +344,232 @@ export default function Navbar() {
           </div>
         )}
 
-        {/* Mobile Navigation Drawer */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden fixed inset-x-0 bottom-0 top-[60px] sm:top-[72px] bg-[#FAF4ED] z-40 px-6 py-8 border-t border-[#DCC8A9] overflow-y-auto overflow-x-hidden max-w-full">
-            <div className="flex flex-col space-y-6">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.path}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`text-lg uppercase tracking-[0.2em] font-serif ${
-                    location.pathname === link.path
-                      ? 'text-[#E98B50] font-bold'
-                      : 'text-[#5A3517]'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              ))}
+        {/* Rebuilt Mobile Navigation Drawer & Backdrop */}
+        <div
+          className={`lg:hidden fixed inset-0 z-50 transition-opacity duration-300 ${
+            mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+          }`}
+        >
+          {/* Backdrop overlay */}
+          <div
+            onClick={() => setMobileMenuOpen(false)}
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
+            aria-hidden="true"
+          />
 
-              <div className="pt-6 border-t border-[#DCC8A9]/60 flex flex-col space-y-4">
-                {isAuthenticated ? (
-                  <>
-                    <p className="text-xs uppercase tracking-widest text-[#7A4D27]">
-                      Signed in as <span className="font-semibold text-[#5A3517]">{user?.name}</span>
-                    </p>
-                    {isSeller && (
-                      <Link
-                        to="/seller"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="py-2.5 px-4 bg-[#5A3517] text-[#F3CD97] font-semibold text-center rounded tracking-wider uppercase text-xs"
-                      >
-                        Seller Dashboard
-                      </Link>
-                    )}
-                    <Link
-                      to="/profile"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="text-sm uppercase tracking-wider text-[#5A3517]"
-                    >
-                      My Account & Orders
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        logout();
-                        setMobileMenuOpen(false);
-                      }}
-                      className="text-left text-sm uppercase tracking-wider text-red-700"
-                    >
-                      Sign Out
-                    </button>
-                  </>
-                ) : (
-                  <div className="flex gap-4">
-                    <Link
-                      to="/login"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="flex-1 py-2 text-center text-xs uppercase tracking-wider font-semibold border border-[#5A3517] text-[#5A3517] rounded"
-                    >
-                      Sign In
-                    </Link>
-                    <Link
-                      to="/register"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="flex-1 py-2 text-center text-xs uppercase tracking-wider font-semibold bg-[#F3CD97] text-[#5A3517] rounded"
-                    >
-                      Register
-                    </Link>
-                  </div>
+          {/* Drawer content canvas */}
+          <div
+            className={`absolute inset-y-0 left-0 w-[88vw] max-w-sm sm:max-w-md bg-[#FAF4ED] shadow-2xl flex flex-col border-r border-[#DCC8A9] transform transition-transform duration-300 ease-out z-10 ${
+              mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+            }`}
+          >
+            {/* Drawer Header */}
+            <div className="px-5 py-4 border-b border-[#DCC8A9]/70 bg-[#FFF9F1] flex items-center justify-between">
+              <LotusLogo variant="horizontal" size="sm" />
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-9 h-9 rounded-full flex items-center justify-center text-[#5A3517] hover:text-[#E98B50] hover:bg-[#F7EBDD] transition-colors focus:outline-none"
+                aria-label="Close navigation menu"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Drawer Scrollable Body */}
+            <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5">
+              {/* Mobile Search Box */}
+              <form onSubmit={handleSearchSubmit} className="relative">
+                <input
+                  type="text"
+                  placeholder="Search watches, perfumes, jewelry..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-9 pr-14 py-2.5 rounded-lg bg-[#FFF9F1] border border-[#DCC8A9] text-[#5A3517] placeholder-[#7A4D27]/60 text-xs focus:outline-none focus:border-[#C5A477] transition-all"
+                />
+                <Search className="w-4 h-4 text-[#C5A477] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                {searchQuery.trim() && (
+                  <button
+                    type="submit"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 px-2.5 py-1 bg-[#F3CD97] text-[#5A3517] text-[10px] font-bold uppercase rounded shadow-sm"
+                  >
+                    Go
+                  </button>
                 )}
+              </form>
+
+              {/* Main Navigation Links */}
+              <div className="space-y-1">
+                <p className="text-[10px] uppercase font-bold tracking-[0.25em] text-[#C5A477] mb-2 px-1">
+                  Menu
+                </p>
+                {navLinks.map((link) => {
+                  const isActive = location.pathname === link.path;
+                  return (
+                    <Link
+                      key={link.name}
+                      to={link.path}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs uppercase tracking-[0.18em] font-medium transition-all ${
+                        isActive
+                          ? 'bg-[#F3CD97]/40 text-[#5A3517] font-semibold border-l-4 border-[#C5A477]'
+                          : 'text-[#7A4D27] hover:text-[#5A3517] hover:bg-[#FFF9F1]'
+                      }`}
+                    >
+                      <span>{link.name}</span>
+                      <ArrowRight className={`w-3.5 h-3.5 ${isActive ? 'text-[#5A3517]' : 'text-[#C5A477]/60'}`} />
+                    </Link>
+                  );
+                })}
+              </div>
+
+              {/* Curated Department Shortcuts */}
+              <div className="pt-1">
+                <p className="text-[10px] uppercase font-bold tracking-[0.25em] text-[#C5A477] mb-2.5 px-1">
+                  Featured Selections
+                </p>
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <Link
+                    to="/shop?category=More+Accessories"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-3 bg-[#FFF9F1] rounded-lg border border-[#DCC8A9]/80 hover:border-[#C5A477] transition-all flex flex-col justify-between"
+                  >
+                    <span className="font-serif text-sm font-semibold text-[#5A3517]">Swiss Watches</span>
+                    <span className="text-[10px] text-[#C5A477] mt-1 font-medium">Dexcar Datejust</span>
+                  </Link>
+
+                  <Link
+                    to="/shop?category=Bridal+Collection"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-3 bg-[#FFF9F1] rounded-lg border border-[#DCC8A9]/80 hover:border-[#C5A477] transition-all flex flex-col justify-between"
+                  >
+                    <span className="font-serif text-sm font-semibold text-[#5A3517]">Bridal Suite</span>
+                    <span className="text-[10px] text-[#C5A477] mt-1 font-medium">Combs &amp; Pearls</span>
+                  </Link>
+
+                  <Link
+                    to="/shop?category=Perfumes"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-3 bg-[#FFF9F1] rounded-lg border border-[#DCC8A9]/80 hover:border-[#C5A477] transition-all flex flex-col justify-between"
+                  >
+                    <span className="font-serif text-sm font-semibold text-[#5A3517]">Perfumes</span>
+                    <span className="text-[10px] text-[#C5A477] mt-1 font-medium">Mutheer &amp; Oud</span>
+                  </Link>
+
+                  <Link
+                    to="/shop?category=Necklaces"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-3 bg-[#FFF9F1] rounded-lg border border-[#DCC8A9]/80 hover:border-[#C5A477] transition-all flex flex-col justify-between"
+                  >
+                    <span className="font-serif text-sm font-semibold text-[#5A3517]">Gold Suites</span>
+                    <span className="text-[10px] text-[#C5A477] mt-1 font-medium">Pendants &amp; Chains</span>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Account / Authentication Card */}
+              <div className="pt-1">
+                <div className="p-4 bg-[#FFF9F1] rounded-xl border border-[#DCC8A9] space-y-3">
+                  {isAuthenticated ? (
+                    <>
+                      <div className="flex items-center justify-between pb-2 border-b border-[#DCC8A9]/50">
+                        <div>
+                          <p className="text-[10px] uppercase tracking-wider text-[#7A4D27]">Signed in as</p>
+                          <p className="text-sm font-semibold text-[#5A3517] truncate">{user?.name}</p>
+                        </div>
+                        <span
+                          className={`text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded ${
+                            isSeller ? 'bg-[#5A3517] text-[#F3CD97]' : 'bg-[#F7EBDD] text-[#7A4D27]'
+                          }`}
+                        >
+                          {user?.role === 'seller' ? 'Authorized Seller' : 'Customer'}
+                        </span>
+                      </div>
+
+                      {isSeller && (
+                        <Link
+                          to="/seller"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex items-center justify-center gap-2 w-full py-2.5 bg-[#5A3517] hover:bg-[#43260F] text-[#F3CD97] text-xs font-semibold uppercase tracking-wider rounded transition-colors shadow-sm"
+                        >
+                          <ShieldCheck className="w-4 h-4 text-[#F3CD97]" />
+                          <span>Seller Dashboard</span>
+                        </Link>
+                      )}
+
+                      <div className="grid grid-cols-2 gap-2 text-xs pt-1">
+                        <Link
+                          to="/profile"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="py-2 px-3 bg-[#F7EBDD] hover:bg-[#F3CD97]/40 text-[#5A3517] text-center rounded font-medium transition-colors"
+                        >
+                          My Account
+                        </Link>
+                        <Link
+                          to="/profile?tab=orders"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="py-2 px-3 bg-[#F7EBDD] hover:bg-[#F3CD97]/40 text-[#5A3517] text-center rounded font-medium transition-colors"
+                        >
+                          My Orders
+                        </Link>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          logout();
+                          setMobileMenuOpen(false);
+                        }}
+                        className="w-full text-center text-xs text-red-700 hover:text-red-900 pt-2 flex items-center justify-center gap-1.5"
+                      >
+                        <LogOut className="w-3.5 h-3.5" />
+                        <span>Sign Out</span>
+                      </button>
+                    </>
+                  ) : (
+                    <div className="space-y-2">
+                      <p className="text-xs text-[#7A4D27] leading-snug">
+                        Sign in to track orders, manage wishlists, and receive concierge updates.
+                      </p>
+                      <div className="flex gap-2 pt-1">
+                        <Link
+                          to="/login"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex-1 py-2 text-center text-xs uppercase tracking-wider font-semibold border border-[#5A3517] text-[#5A3517] rounded hover:bg-[#FAF4ED] transition-colors"
+                        >
+                          Sign In
+                        </Link>
+                        <Link
+                          to="/register"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex-1 py-2 text-center text-xs uppercase tracking-wider font-semibold bg-[#F3CD97] hover:bg-[#E8BE82] text-[#5A3517] rounded transition-colors"
+                        >
+                          Register
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
+
+            {/* Drawer Footer */}
+            <div className="px-5 py-4 border-t border-[#DCC8A9]/70 bg-[#FFF9F1] space-y-2 text-xs">
+              <a
+                href="https://wa.me/2347064226765"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-[#5A3517] text-[#FAF4ED] font-semibold text-[11px] uppercase tracking-wider hover:bg-[#43260F] transition-colors shadow-sm"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#F3CD97]" />
+                <span>WhatsApp Boutique Concierge</span>
+              </a>
+              <p className="text-[10px] text-center text-[#7A4D27] tracking-wide pt-1">
+                Verified Bank Transfer &bull; Complimentary Gift Box &bull; Nationwide Dispatch
+              </p>
+            </div>
           </div>
-        )}
+        </div>
       </nav>
     </header>
   );

@@ -207,7 +207,7 @@ export default function Footer() {
           </div>
           <div className="flex items-center gap-2 text-[#C5A477]">
             <Sparkles className="w-4 h-4" />
-            <span>Guaranteed Tarnish-Resistant &amp; Handcrafted Quality</span>
+            <span>Guaranteed Premium Finish &amp; Exquisite Quality</span>
           </div>
         </div>
 

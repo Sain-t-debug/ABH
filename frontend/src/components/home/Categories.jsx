@@ -40,7 +40,7 @@ export default function Categories() {
     },
     {
       name: 'Anklets',
-      tagline: 'Waterproof Summer Accents',
+      tagline: 'Shimmering Delicate Accents',
       icon: AnkletIcon,
       path: '/shop?category=Anklets'
     },

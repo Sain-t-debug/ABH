@@ -17,7 +17,7 @@ export default function AboutPage() {
           </h1>
           <div className="w-16 h-0.5 bg-[#C5A477] mx-auto" />
           <p className="text-sm text-[#7A4D27] leading-relaxed font-light">
-            Founded with an unwavering passion for fine accessories and fragrances that inspire effortless confidence. As a dedicated seller, Heeba meticulously vets and sources authentic 18K gold-bonded jewelry, Dexcar Swiss-made timepieces, and genuine Arabian perfumes from world-renowned producers.
+            Founded with an unwavering passion for fine accessories and fragrances that inspire effortless confidence. As a dedicated seller, Heeba meticulously vets and sources authentic gold jewelry, Dexcar Swiss-made timepieces, and genuine Arabian perfumes from world-renowned producers.
           </p>
         </div>
 
@@ -26,19 +26,19 @@ export default function AboutPage() {
           <div className="rounded-xl overflow-hidden border border-[#DCC8A9]">
             <img
               src="/images/products/gold-jewelry-collection.jpg"
-              alt="18K Gold Jewelry Suite - Sold by ADORNE BY HEEBA"
+              alt="Curated Gold Jewelry Suite - Sold by ADORNE BY HEEBA"
               className="w-full h-80 object-cover"
             />
           </div>
           <div className="space-y-4 text-sm text-[#7A4D27] leading-relaxed font-light">
             <h2 className="font-serif text-2xl text-[#5A3517] font-normal">
-              Trusted Curation for Tropical Longevity
+              Curated Elegance &amp; Timeless Grace
             </h2>
             <p>
-              Traditional plated jewelry often falls victim to humidity and sweat, turning dark or losing its luster within weeks. ADORNE BY HEEBA addresses this by strictly selecting jewelry crafted with advanced PVD (Physical Vapor Deposition) 18K gold coating on surgical-grade stainless steel.
+              At ADORNE BY HEEBA, every piece is chosen with discerning taste to complement your personal style, whether dressing for boardroom elegance, memorable celebrations, or everyday beauty.
             </p>
             <p>
-              Heeba guarantees all jewelry sold in the boutique is 100% waterproof, sweat-proof, and tarnish-free—allowing our clients to wear their treasured pieces to work, special events, or through Nigeria's tropical warmth with total peace of mind.
+              As a dedicated boutique seller, Heeba focuses on presenting only well-finished gold jewelry, genuine Swiss timepieces, and enchanting Arabian perfumes. Each item is individually inspected for smooth links, radiant luster, and fine craftsmanship so you can adorn yourself with lasting poise and joy.
             </p>
           </div>
         </div>

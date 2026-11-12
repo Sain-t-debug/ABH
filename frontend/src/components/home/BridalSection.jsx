@@ -13,33 +13,33 @@ export default function BridalSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Images collage */}
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-            <div className="space-y-4">
+            <Link to="/product/6af5d0d492b2657287d867ea" className="group space-y-4 block">
               <div className="rounded-xl overflow-hidden shadow-2xl border border-[#C5A477]/30">
                 <img
                   src="/images/products/bridal-comb-pearl-suite.jpg"
                   alt="Bridal Crystal Comb & Freshwater Pearl Suite"
-                  className="w-full h-64 sm:h-72 object-cover hover:scale-105 transition-transform duration-500"
+                  className="w-full h-64 sm:h-72 object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div className="bg-[#3D230E] p-4 rounded-xl border border-[#C5A477]/30 text-center">
+              <div className="bg-[#3D230E] p-4 rounded-xl border border-[#C5A477]/30 text-center transition-colors group-hover:border-[#F3CD97]">
                 <p className="font-serif text-xl sm:text-2xl font-bold text-[#F3CD97]">Crystal & Pearls</p>
-                <p className="text-xs uppercase tracking-widest text-[#C5A477]">Bridal Hair & Suite</p>
+                <p className="text-xs uppercase tracking-widest text-[#C5A477]">View Bridal Suite &rarr;</p>
               </div>
-            </div>
+            </Link>
 
-            <div className="space-y-4 pt-6">
-              <div className="bg-[#3D230E] p-4 rounded-xl border border-[#C5A477]/30 text-center">
+            <Link to="/product/6af5d0d492b2657287d867ec" className="group space-y-4 pt-6 block">
+              <div className="bg-[#3D230E] p-4 rounded-xl border border-[#C5A477]/30 text-center transition-colors group-hover:border-[#F3CD97]">
                 <p className="font-serif text-xl sm:text-2xl font-bold text-[#F3CD97]">Pavé Crystal</p>
-                <p className="text-xs uppercase tracking-widest text-[#C5A477]">In Signature Gift Box</p>
+                <p className="text-xs uppercase tracking-widest text-[#C5A477]">View Pendant &rarr;</p>
               </div>
               <div className="rounded-xl overflow-hidden shadow-2xl border border-[#C5A477]/30">
                 <img
                   src="/images/products/spiral-pendant-necklace.jpg"
                   alt="Spiral Pavé Crystal Pendant Necklace in Luxury Gift Box"
-                  className="w-full h-64 sm:h-72 object-cover hover:scale-105 transition-transform duration-500"
+                  className="w-full h-64 sm:h-72 object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
-            </div>
+            </Link>
           </div>
 
           {/* Bridal Copy */}

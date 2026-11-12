@@ -21,7 +21,8 @@ export default function RegisterPage() {
   const { register } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const redirect = searchParams.get('redirect') || '/profile';
+  const redirectParam = searchParams.get('redirect');
+  const redirect = (redirectParam && redirectParam !== '/profile') ? redirectParam : '/shop';
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });

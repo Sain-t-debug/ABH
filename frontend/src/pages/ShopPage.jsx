@@ -86,7 +86,7 @@ export default function ShopPage() {
             {selectedCategory === 'All' ? 'Complete Collection' : selectedCategory}
           </h1>
           <p className="text-sm text-[#7A4D27] mt-1 font-light">
-            {products.length} {products.length === 1 ? 'creation' : 'creations'} available
+            Timeless luxury jewelry, authentic Swiss watches, and Arabian prestige fragrances
           </p>
         </div>
 

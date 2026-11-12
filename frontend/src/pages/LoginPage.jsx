@@ -14,7 +14,8 @@ export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const redirect = searchParams.get('redirect') || '/profile';
+  const redirectParam = searchParams.get('redirect');
+  const redirect = (redirectParam && redirectParam !== '/profile') ? redirectParam : '/shop';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -25,7 +26,7 @@ export default function LoginPage() {
     setLoading(false);
 
     if (result?.success) {
-      if (result.user?.role === 'seller' && !searchParams.get('redirect')) {
+      if (result.user?.role === 'seller' && !redirectParam) {
         navigate('/seller');
       } else {
         navigate(redirect);

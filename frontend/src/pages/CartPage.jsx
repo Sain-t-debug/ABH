@@ -7,7 +7,8 @@ import {
   ShoppingBag,
   ArrowRight,
   ShieldCheck,
-  Sparkles
+  Sparkles,
+  WhatsApp
 } from '../components/common/Icons';
 import { useCart } from '../context/CartContext';
 import { resolveImageUrl, handleImageError } from '../utils/imageUtils';
@@ -139,7 +140,7 @@ export default function CartPage() {
                       </span>
                       <button
                         type="button"
-                        disabled={item.quantity >= product.stock}
+                        disabled={item.quantity >= 20}
                         onClick={() =>
                           updateQuantity(product._id, item.size, item.quantity + 1)
                         }
@@ -173,15 +174,15 @@ export default function CartPage() {
               );
             })}
 
-            {/* Offline Payment Information Banner */}
+            {/* WhatsApp & Bank Transfer Information Banner */}
             <div className="p-4 bg-[#F7EBDD] rounded-xl border border-[#DCC8A9] flex items-start gap-3 text-xs text-[#7A4D27]">
-              <ShieldCheck className="w-5 h-5 text-[#C5A477] shrink-0 mt-0.5" />
+              <WhatsApp className="w-5 h-5 text-[#25D366] shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold text-[#5A3517] mb-1">
-                  Offline Bank Transfer Order Workflow
+                  Seamless WhatsApp Checkout &amp; Direct Confirmation
                 </p>
                 <p className="leading-relaxed">
-                  Upon clicking <em>Proceed to Checkout</em>, you will enter your delivery information and your order will be reserved. The official bank account instructions and your dedicated Order Reference will be presented. The seller will independently verify your transfer before white-glove dispatch.
+                  Proceed to checkout to enter your delivery address. The final button will open WhatsApp with an automatic message containing your items, individual prices, and order total for quick seller confirmation.
                 </p>
               </div>
             </div>
@@ -237,6 +238,10 @@ export default function CartPage() {
                 <span>PROCEED TO CHECKOUT</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
+              <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#166534] font-semibold">
+                <WhatsApp className="w-4 h-4 text-[#25D366]" />
+                <span>Finalize on WhatsApp directly with seller</span>
+              </div>
 
               <div className="text-center">
                 <Link

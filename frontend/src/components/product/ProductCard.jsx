@@ -122,21 +122,11 @@ export default function ProductCard({ product }) {
           </Link>
 
           {/* Stock Availability indicator */}
-          <div className="mt-1 mb-3">
-            {isOutOfStock ? (
+          {isOutOfStock && (
+            <div className="mt-1 mb-3">
               <span className="text-[11px] text-red-700 font-medium">Sold Out</span>
-            ) : product.stock <= 5 ? (
-              <span className="text-[11px] text-[#E98B50] font-medium flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#E98B50] animate-ping" />
-                Only {product.stock} pieces left
-              </span>
-            ) : (
-              <span className="text-[11px] text-emerald-700 font-medium flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-                In Stock &bull; Ready to Dispatch
-              </span>
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
         {/* Price & Action */}

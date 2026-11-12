@@ -258,17 +258,12 @@ export default function ProductDetailPage() {
               <div>
                 {isOutOfStock ? (
                   <span className="inline-block px-3 py-1 bg-red-100 text-red-800 text-xs font-semibold rounded">
-                    Sold Out &bull; Awaiting Artisanal Restock
-                  </span>
-                ) : product.stock <= 5 ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-100 text-amber-900 text-xs font-semibold rounded">
-                    <span className="w-2 h-2 rounded-full bg-amber-600 animate-ping" />
-                    Boutique Low Stock: Only {product.stock} items remaining
+                    Sold Out
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-100 text-emerald-900 text-xs font-semibold rounded">
                     <CheckCircle className="w-3.5 h-3.5 text-emerald-700" />
-                    In Stock &bull; Ready for White-Glove Dispatch
+                    In Stock &bull; Ready to Dispatch
                   </span>
                 )}
               </div>
@@ -335,8 +330,8 @@ export default function ProductDetailPage() {
                   <span className="text-sm font-semibold text-[#5A3517] px-3">{quantity}</span>
                   <button
                     type="button"
-                    disabled={quantity >= product.stock || isOutOfStock}
-                    onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
+                    disabled={quantity >= 20 || isOutOfStock}
+                    onClick={() => setQuantity((q) => q + 1)}
                     className="p-1.5 text-[#5A3517] disabled:opacity-40 hover:bg-[#FFF9F1] rounded"
                   >
                     <Plus className="w-4 h-4" />

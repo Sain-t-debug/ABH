@@ -6,7 +6,7 @@ import api from '../../services/api';
 
 const DEFAULT_NEW_ARRIVALS = [
   {
-    _id: 'prod-spiral-pendant',
+    _id: '6af5d0d492b2657287d867ec',
     name: 'Spiral Pavé Crystal Pendant Necklace',
     category: 'Necklaces',
     price: 28500,
@@ -20,7 +20,7 @@ const DEFAULT_NEW_ARRIVALS = [
     images: [{ url: '/images/products/spiral-pendant-necklace.jpg', alt: 'Spiral Pavé Crystal Pendant in Gift Box' }]
   },
   {
-    _id: 'prod-mutheer-perfume',
+    _id: '6af5d0d492b2657287d867ee',
     name: 'Mutheer by Arabiyat Prestige (100ml EDP)',
     category: 'Perfumes',
     price: 38000,
@@ -34,7 +34,7 @@ const DEFAULT_NEW_ARRIVALS = [
     images: [{ url: '/images/products/mutheer-perfume.jpg', alt: 'Mutheer by Arabiyat Prestige Eau de Parfum' }]
   },
   {
-    _id: 'prod-ishq-al-shuyukh',
+    _id: '6af5d0d492b2657287d867f2',
     name: 'Ishq Al Shuyukh Silver by Lattafa Pride',
     category: 'Perfumes',
     price: 42000,
@@ -48,7 +48,7 @@ const DEFAULT_NEW_ARRIVALS = [
     images: [{ url: '/images/products/ishq-al-shuyukh-silver.jpg', alt: 'Ishq Al Shuyukh Silver by Lattafa Pride' }]
   },
   {
-    _id: 'prod-dexcar-watch',
+    _id: '6af5d0d492b2657287d867e6',
     name: 'Dexcar Datejust Automatic Swiss Watch',
     category: 'More Accessories',
     price: 48500,

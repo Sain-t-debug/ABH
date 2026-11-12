@@ -25,15 +25,14 @@ export const CartProvider = ({ children }) => {
       if (existingIndex > -1) {
         const updated = [...prevItems];
         const newQty = updated[existingIndex].quantity + quantity;
-        // Cap at available stock
-        updated[existingIndex].quantity = Math.min(newQty, product.stock);
+        updated[existingIndex].quantity = Math.min(newQty, 20);
         return updated;
       } else {
         return [
           ...prevItems,
           {
             product,
-            quantity: Math.min(quantity, product.stock || 1),
+            quantity: Math.min(quantity, 20),
             size
           }
         ];
@@ -50,7 +49,7 @@ export const CartProvider = ({ children }) => {
     setCartItems((prevItems) =>
       prevItems.map((item) => {
         if (item.product._id === productId && item.size === size) {
-          const validQty = Math.min(quantity, item.product.stock || 1);
+          const validQty = Math.min(quantity, 20);
           return { ...item, quantity: validQty };
         }
         return item;

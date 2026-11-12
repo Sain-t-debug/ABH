@@ -6,7 +6,7 @@ import api from '../../services/api';
 
 const DEFAULT_FEATURED_PRODUCTS = [
   {
-    _id: 'prod-dexcar-watch',
+    _id: '6af5d0d492b2657287d867e6',
     name: 'Dexcar Datejust Automatic Swiss Watch',
     category: 'More Accessories',
     price: 48500,
@@ -20,7 +20,7 @@ const DEFAULT_FEATURED_PRODUCTS = [
     images: [{ url: '/images/products/dexcar-watch.jpg', alt: 'Dexcar Datejust Automatic Swiss Watch' }]
   },
   {
-    _id: 'prod-gold-collection',
+    _id: '6af5d0d492b2657287d867e8',
     name: 'Everyday Minimalist Gold Suite',
     category: 'Necklaces',
     price: 54000,
@@ -34,7 +34,7 @@ const DEFAULT_FEATURED_PRODUCTS = [
     images: [{ url: '/images/products/gold-jewelry-collection.jpg', alt: 'Everyday Minimalist Gold Suite' }]
   },
   {
-    _id: 'prod-bridal-suite',
+    _id: '6af5d0d492b2657287d867ea',
     name: 'Bridal Marquise Crystal Comb & Pearl Suite',
     category: 'Bridal Collection',
     price: 65000,
@@ -48,7 +48,7 @@ const DEFAULT_FEATURED_PRODUCTS = [
     images: [{ url: '/images/products/bridal-comb-pearl-suite.jpg', alt: 'Bridal Marquise Crystal Comb & Pearl Suite' }]
   },
   {
-    _id: 'prod-spiral-pendant',
+    _id: '6af5d0d492b2657287d867ec',
     name: 'Spiral Pavé Crystal Pendant Necklace',
     category: 'Necklaces',
     price: 28500,
@@ -62,7 +62,7 @@ const DEFAULT_FEATURED_PRODUCTS = [
     images: [{ url: '/images/products/spiral-pendant-necklace.jpg', alt: 'Spiral Pavé Crystal Pendant in Gift Box' }]
   },
   {
-    _id: 'prod-mutheer-perfume',
+    _id: '6af5d0d492b2657287d867ee',
     name: 'Mutheer by Arabiyat Prestige (100ml EDP)',
     category: 'Perfumes',
     price: 38000,
@@ -76,7 +76,7 @@ const DEFAULT_FEATURED_PRODUCTS = [
     images: [{ url: '/images/products/mutheer-perfume.jpg', alt: 'Mutheer by Arabiyat Prestige Eau de Parfum' }]
   },
   {
-    _id: 'prod-opulent-oud',
+    _id: '6af5d0d492b2657287d867f0',
     name: 'Opulent Oud by Lattafa (100ml EDP)',
     category: 'Perfumes',
     price: 36000,
@@ -90,7 +90,7 @@ const DEFAULT_FEATURED_PRODUCTS = [
     images: [{ url: '/images/products/opulent-oud-perfume.jpg', alt: 'Opulent Oud by Lattafa Eau de Parfum' }]
   },
   {
-    _id: 'prod-ishq-al-shuyukh',
+    _id: '6af5d0d492b2657287d867f2',
     name: 'Ishq Al Shuyukh Silver by Lattafa Pride',
     category: 'Perfumes',
     price: 42000,

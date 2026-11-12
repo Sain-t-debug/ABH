@@ -2,6 +2,7 @@ import React, { Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
+import ScrollToTop from './components/common/ScrollToTop';
 import { useAuth } from './context/AuthContext';
 
 // Pages
@@ -61,6 +62,7 @@ function MainLayout({ children }) {
 export default function App() {
   return (
     <Suspense fallback={<PageLoader />}>
+      <ScrollToTop />
       <Routes>
         {/* ── Public routes ── */}
         <Route path="/" element={<MainLayout><HomePage /></MainLayout>} />

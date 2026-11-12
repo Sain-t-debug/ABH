@@ -54,11 +54,14 @@ export default function Hero() {
               <div className="absolute -inset-1.5 sm:-inset-3 rounded-2xl border-2 border-[#C5A477]/40 -rotate-1 sm:-rotate-2 transform transition-transform group-hover:rotate-0 pointer-events-none" />
 
               {/* Main Lifestyle Image */}
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-[#FFF9F1] border border-[#DCC8A9]">
+              <Link
+                to="/product/6af5d0d492b2657287d867e6"
+                className="group block relative rounded-2xl overflow-hidden shadow-2xl bg-[#FFF9F1] border border-[#DCC8A9]"
+              >
                 <img
                   src="/images/products/dexcar-watch.jpg"
                   alt="DEXCAR Datejust Automatic Swiss Watch - Sold by ADORNE BY HEEBA"
-                  className="w-full h-[440px] sm:h-[500px] object-cover object-center transform hover:scale-105 transition-transform duration-700"
+                  className="w-full h-[440px] sm:h-[500px] object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                 />
 
                 {/* Floating badge */}
@@ -67,15 +70,20 @@ export default function Hero() {
                     <span className="text-[10px] uppercase font-bold tracking-widest text-[#C5A477] block">
                       Featured Masterpiece &bull; Swiss Made
                     </span>
-                    <span className="font-serif text-sm font-semibold text-[#5A3517]">
+                    <span className="font-serif text-sm font-semibold text-[#5A3517] group-hover:text-[#E98B50] transition-colors">
                       Dexcar Datejust Automatic Watch
                     </span>
                   </div>
-                  <span className="font-semibold text-sm text-[#E98B50]">
-                    ₦42,000
-                  </span>
+                  <div className="text-right">
+                    <span className="font-semibold text-sm text-[#E98B50] block">
+                      ₦42,000
+                    </span>
+                    <span className="text-[10px] uppercase font-semibold text-[#5A3517] group-hover:text-[#E98B50] flex items-center justify-end gap-1">
+                      Buy Now &rarr;
+                    </span>
+                  </div>
                 </div>
-              </div>
+              </Link>
             </div>
           </div>
         </div>

@@ -14,10 +14,7 @@ export default function PerfumeSection() {
           
           {/* Left Column: Text & Features */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F7EBDD] border border-[#C5A477]/50 text-[#5A3517] text-xs uppercase tracking-[0.25em] font-semibold">
-              <PerfumeIcon className="w-3.5 h-3.5 text-[#C5A477]" />
-              <span>Haute Parfumerie & Arabian Oud</span>
-            </div>
+          
 
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#5A3517] font-normal leading-tight">
               An Aura That <br />
@@ -32,21 +29,7 @@ export default function PerfumeSection() {
       
             </p>
 
-            {/* Benefit Badges */}
-            <div className="grid grid-cols-3 gap-3 pt-2">
-              <div className="p-3.5 rounded-xl bg-[#FAF4ED] border border-[#DCC8A9] text-center">
-                <p className="font-serif text-lg font-bold text-[#5A3517]">100%</p>
-                <p className="text-[10px] uppercase tracking-wider text-[#C5A477] font-semibold">Authentic Brands</p>
-              </div>
-              <div className="p-3.5 rounded-xl bg-[#FAF4ED] border border-[#DCC8A9] text-center">
-                <p className="font-serif text-lg font-bold text-[#5A3517]">14+ Hrs</p>
-                <p className="text-[10px] uppercase tracking-wider text-[#C5A477] font-semibold">Magnetic Sillage</p>
-              </div>
-              <div className="p-3.5 rounded-xl bg-[#FAF4ED] border border-[#DCC8A9] text-center">
-                <p className="font-serif text-lg font-bold text-[#5A3517]">Prestige</p>
-                <p className="text-[10px] uppercase tracking-wider text-[#C5A477] font-semibold">Arabian Editions</p>
-              </div>
-            </div>
+
 
             <div className="pt-2">
               <Link
@@ -61,33 +44,33 @@ export default function PerfumeSection() {
 
           {/* Right Column: Imagery Collage */}
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-            <div className="space-y-4">
-              <div className="rounded-2xl overflow-hidden shadow-lux border border-[#DCC8A9] group">
+            <Link to="/product/6af5d0d492b2657287d867ee" className="group space-y-4 block">
+              <div className="rounded-2xl overflow-hidden shadow-lux border border-[#DCC8A9]">
                 <img
                   src="/images/products/mutheer-perfume.jpg"
                   alt="Mutheer by Arabiyat Prestige Eau de Parfum"
                   className="w-full h-64 sm:h-72 object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
-              <div className="bg-[#FAF4ED] p-4 rounded-xl border border-[#DCC8A9] text-center">
-                <p className="font-serif text-base font-bold text-[#5A3517]">Mutheer &bull; Arabiyat</p>
-                <p className="text-[10px] uppercase tracking-widest text-[#C5A477] font-medium">Pear, Amber &amp; Vanilla</p>
+              <div className="bg-[#FAF4ED] p-4 rounded-xl border border-[#DCC8A9] text-center transition-colors group-hover:border-[#E98B50]">
+                <p className="font-serif text-base font-bold text-[#5A3517] group-hover:text-[#E98B50] transition-colors">Mutheer &bull; Arabiyat</p>
+                <p className="text-[10px] uppercase tracking-widest text-[#C5A477] font-medium">Shop 100ml EDP &rarr;</p>
               </div>
-            </div>
+            </Link>
 
-            <div className="space-y-4 pt-6">
-              <div className="bg-[#FAF4ED] p-4 rounded-xl border border-[#DCC8A9] text-center">
-                <p className="font-serif text-base font-bold text-[#5A3517]">Opulent Oud &bull; Lattafa</p>
-                <p className="text-[10px] uppercase tracking-widest text-[#C5A477] font-medium">Dark Woods &amp; Royal Amber</p>
+            <Link to="/product/6af5d0d492b2657287d867f0" className="group space-y-4 pt-6 block">
+              <div className="bg-[#FAF4ED] p-4 rounded-xl border border-[#DCC8A9] text-center transition-colors group-hover:border-[#E98B50]">
+                <p className="font-serif text-base font-bold text-[#5A3517] group-hover:text-[#E98B50] transition-colors">Opulent Oud &bull; Lattafa</p>
+                <p className="text-[10px] uppercase tracking-widest text-[#C5A477] font-medium">Shop 100ml EDP &rarr;</p>
               </div>
-              <div className="rounded-2xl overflow-hidden shadow-lux border border-[#DCC8A9] group">
+              <div className="rounded-2xl overflow-hidden shadow-lux border border-[#DCC8A9]">
                 <img
                   src="/images/products/opulent-oud-perfume.jpg"
                   alt="Opulent Oud by Lattafa Eau de Parfum"
                   className="w-full h-64 sm:h-72 object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
-            </div>
+            </Link>
           </div>
 
         </div>

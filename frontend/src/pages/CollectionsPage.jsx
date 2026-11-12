@@ -6,42 +6,59 @@ export default function CollectionsPage() {
   const collections = [
     {
       title: 'Dexcar Datejust Automatic Swiss Watch',
-      description: 'Authentic DEXCAR Swiss-Made Datejust watch.',
+      description: 'Authentic DEXCAR Swiss-Made Datejust watch with two-tone jubilee bracelet, fluted bezel, and pink mother-of-pearl dial with diamond & ruby baguettes.',
       image: '/images/products/dexcar-watch.jpg',
-      link: '/shop?category=More+Accessories',
+      link: '/product/6af5d0d492b2657287d867e6',
       tag: 'Swiss Timepiece',
-      price: '₦25,000'
+      price: '₦42,000'
     },
     {
       title: 'Everyday Minimalist Gold Suite',
       description: 'Complete 5-piece gold jewelry suite: round disc pendant necklace, golden orb studs, classic polished gold band, huggie hoops, and satellite beaded bracelet.',
       image: '/images/products/gold-jewelry-collection.jpg',
-      link: '/shop?category=Necklaces',
+      link: '/product/6af5d0d492b2657287d867e8',
       tag: 'Gold Essentials',
       price: '₦48,000'
     },
     {
       title: 'Bridal Marquise Crystal Comb & Pearl Suite',
-      description: 'Regal bridal set featuring a sparkling marquise crystal leaf hair Clip, paired with a layered freshwater pearl choker, brilliant solitaire studs, and sleek gold bangle for unforgettable wedding elegance.',
+      description: 'Regal bridal set featuring a sparkling marquise crystal leaf hair clip, paired with a layered freshwater pearl choker, brilliant solitaire studs, and sleek gold bangle for unforgettable wedding elegance.',
       image: '/images/products/bridal-comb-pearl-suite.jpg',
-      link: '/shop?category=Bridal+Collection',
-      price: '₦7 ,000'
+      link: '/product/6af5d0d492b2657287d867ea',
+      tag: 'Bridal Suite',
+      price: '₦58,000'
+    },
+    {
+      title: 'Spiral Pavé Crystal Pendant Necklace',
+      description: 'Spiral pavé cubic zirconia crystal pendant necklace suspended on an adjustable chain, delivered in a signature textured bow gift box.',
+      image: '/images/products/spiral-pendant-necklace.jpg',
+      link: '/product/6af5d0d492b2657287d867ec',
+      tag: 'Gift Box Edition',
+      price: '₦25,000'
     },
     {
       title: 'Mutheer by Arabiyat Prestige (Eau de Parfum)',
       description: 'Genuine 100ml Eau de Parfum by Arabiyat Prestige. A captivating gourmand floral scent combining crisp pear, citrus zest, lush lilies, golden caramel, and Bourbon vanilla in an ornate collector bottle.',
       image: '/images/products/mutheer-perfume.jpg',
-      link: '/shop?category=Perfumes',
+      link: '/product/6af5d0d492b2657287d867ee',
       tag: 'Prestige Fragrance',
       price: '₦34,500'
     },
     {
-      title: 'Opulent Oud & Ishq Al Shuyukh Silver by Lattafa',
-      description: 'Authentic Middle Eastern prestige perfumes including Opulent Oud (dark Cambodian oud, warm amber and spices) and Ishq Al Shuyukh Silver (fresh bergamot, black pepper and pineapple with sculpted dagger flacon).',
+      title: 'Opulent Oud by Lattafa (100ml EDP)',
+      description: 'Authentic Middle Eastern prestige perfume featuring dark Cambodian oud, warm amber, oakmoss, and regal spices in a lavish embossed flacon.',
       image: '/images/products/opulent-oud-perfume.jpg',
-      link: '/shop?category=Perfumes',
+      link: '/product/6af5d0d492b2657287d867f0',
       tag: 'Lattafa Arabian Oud',
-      price: 'From ₦32,000'
+      price: '₦32,000'
+    },
+    {
+      title: 'Ishq Al Shuyukh Silver by Lattafa Pride',
+      description: 'Pride collector edition 100ml EDP blending fresh bergamot, zesty pineapple, black pepper, cedarwood, and rich amberwood encased in a sculpted silver dagger flacon.',
+      image: '/images/products/ishq-al-shuyukh-silver.jpg',
+      link: '/product/6af5d0d492b2657287d867f2',
+      tag: 'Pride Edition',
+      price: '₦38,000'
     }
   ];
 

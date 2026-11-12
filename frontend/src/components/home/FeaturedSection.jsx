@@ -3,124 +3,24 @@ import { Link } from 'react-router-dom';
 import ProductCard from '../product/ProductCard';
 import { ArrowRight, Sparkles } from '../common/Icons';
 import api from '../../services/api';
-
-const DEFAULT_FEATURED_PRODUCTS = [
-  {
-    _id: '6af5d0d492b2657287d867e6',
-    name: 'Dexcar Datejust Automatic Swiss Watch',
-    category: 'More Accessories',
-    price: 48500,
-    discountPrice: 42000,
-    stock: 5,
-    materials: ['Swiss Automatic Movement', 'Two-Tone Stainless Steel & Gold Jubilee Bracelet', 'Pink Mother-of-Pearl Dial', 'Ruby Baguettes & Diamonds'],
-    sizes: ['Standard 36mm'],
-    isFeatured: true,
-    isNewArrival: true,
-    isBridal: false,
-    images: [{ url: '/images/products/dexcar-watch.jpg', alt: 'Dexcar Datejust Automatic Swiss Watch' }]
-  },
-  {
-    _id: '6af5d0d492b2657287d867e8',
-    name: 'Everyday Minimalist Gold Suite',
-    category: 'Necklaces',
-    price: 54000,
-    discountPrice: 48000,
-    stock: 12,
-    materials: ['Polished Gold Plating', '316L Stainless Steel', 'Hypoallergenic'],
-    sizes: ['Complete 5-Piece Suite'],
-    isFeatured: true,
-    isNewArrival: true,
-    isBridal: false,
-    images: [{ url: '/images/products/gold-jewelry-collection.jpg', alt: 'Everyday Minimalist Gold Suite' }]
-  },
-  {
-    _id: '6af5d0d492b2657287d867ea',
-    name: 'Bridal Marquise Crystal Comb & Pearl Suite',
-    category: 'Bridal Collection',
-    price: 65000,
-    discountPrice: 58000,
-    stock: 6,
-    materials: ['Marquise Cut Crystals', 'Cultured Freshwater Pearls', 'Gold Plated Wire & Bangle'],
-    sizes: ['Full Bridal Set'],
-    isFeatured: true,
-    isNewArrival: true,
-    isBridal: true,
-    images: [{ url: '/images/products/bridal-comb-pearl-suite.jpg', alt: 'Bridal Marquise Crystal Comb & Pearl Suite' }]
-  },
-  {
-    _id: '6af5d0d492b2657287d867ec',
-    name: 'Spiral Pavé Crystal Pendant Necklace',
-    category: 'Necklaces',
-    price: 28500,
-    discountPrice: 25000,
-    stock: 15,
-    materials: ['Yellow Gold Plating', 'Micro-Pavé Cubic Zirconia Crystals', 'Textured Bow Gift Box'],
-    sizes: ['45cm Adjustable Chain'],
-    isFeatured: true,
-    isNewArrival: true,
-    isBridal: false,
-    images: [{ url: '/images/products/spiral-pendant-necklace.jpg', alt: 'Spiral Pavé Crystal Pendant in Gift Box' }]
-  },
-  {
-    _id: '6af5d0d492b2657287d867ee',
-    name: 'Mutheer by Arabiyat Prestige (100ml EDP)',
-    category: 'Perfumes',
-    price: 38000,
-    discountPrice: 34500,
-    stock: 10,
-    materials: ['100ml Eau de Parfum', 'Pear & Citrus Top', 'Amber, Toffee Caramel & Vanilla Base'],
-    sizes: ['100ml'],
-    isFeatured: true,
-    isNewArrival: true,
-    isBridal: false,
-    images: [{ url: '/images/products/mutheer-perfume.jpg', alt: 'Mutheer by Arabiyat Prestige Eau de Parfum' }]
-  },
-  {
-    _id: '6af5d0d492b2657287d867f0',
-    name: 'Opulent Oud by Lattafa (100ml EDP)',
-    category: 'Perfumes',
-    price: 36000,
-    discountPrice: 32000,
-    stock: 14,
-    materials: ['100ml Eau de Parfum', 'Cambodian Dark Oud', 'Amber & Oriental Warm Spices'],
-    sizes: ['100ml'],
-    isFeatured: true,
-    isNewArrival: false,
-    isBridal: false,
-    images: [{ url: '/images/products/opulent-oud-perfume.jpg', alt: 'Opulent Oud by Lattafa Eau de Parfum' }]
-  },
-  {
-    _id: '6af5d0d492b2657287d867f2',
-    name: 'Ishq Al Shuyukh Silver by Lattafa Pride',
-    category: 'Perfumes',
-    price: 42000,
-    discountPrice: 38000,
-    stock: 8,
-    materials: ['100ml Eau de Parfum Pride Edition', 'Fresh Bergamot & Black Pepper', 'Cedarwood & Amberwood with Sculpted Dagger Bottle'],
-    sizes: ['100ml'],
-    isFeatured: true,
-    isNewArrival: true,
-    isBridal: false,
-    images: [{ url: '/images/products/ishq-al-shuyukh-silver.jpg', alt: 'Ishq Al Shuyukh Silver by Lattafa Pride' }]
-  }
-];
+import { FEATURED_CATALOG_PRODUCTS } from '../../data/featuredCatalog';
 
 export default function FeaturedSection() {
-  const [products, setProducts] = useState(DEFAULT_FEATURED_PRODUCTS);
+  const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchFeatured = async () => {
       try {
-        const res = await api.getProducts({ featured: 'true', limit: 8 });
+        const res = await api.getProducts({ featured: 'true', limit: 12 });
         if (res.success && res.products && res.products.length > 0) {
           setProducts(res.products);
         } else {
-          setProducts(DEFAULT_FEATURED_PRODUCTS);
+          setProducts(FEATURED_CATALOG_PRODUCTS);
         }
       } catch (err) {
         console.warn('Failed to load featured products:', err.message);
-        setProducts(DEFAULT_FEATURED_PRODUCTS);
+        setProducts(FEATURED_CATALOG_PRODUCTS);
       } finally {
         setLoading(false);
       }

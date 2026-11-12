@@ -1,59 +1,28 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles } from '../components/common/Icons';
+import { ArrowRight, Sparkles, ShoppingBag, CheckCircle, WhatsApp } from '../components/common/Icons';
+import { useCart } from '../context/CartContext';
+import { FEATURED_CATALOG_PRODUCTS } from '../data/featuredCatalog';
 
 export default function CollectionsPage() {
-  const collections = [
-    {
-      title: 'Dexcar Datejust Automatic Swiss Watch',
-      description: 'Authentic DEXCAR Swiss-Made Datejust watch ',
-      image: '/images/products/dexcar-watch.jpg',
-      link: '/product/6af5d0d492b2657287d867e6',
-      tag: 'Swiss Timepiece',
-      price: '₦30,000'
-    },
-    {
-      title: 'Everyday Minimalist Gold Suite',
-      description: 'Complete 5-piece gold jewelry suite: round disc pendant necklace, golden orb studs, classic polished gold band, huggie hoops, and satellite beaded bracelet.',
-      image: '/images/products/gold-jewelry-collection.jpg',
-      link: '/product/6af5d0d492b2657287d867e8',
-      tag: 'Gold Essentials',
-      price: '₦7,000'
-    },
-    {
-      title: 'Bridal Marquise Crystal Comb & Pearl Suite',
-      description: 'Regal bridal set featuring a sparkling marquise crystal leaf hair clip, paired with a layered freshwater pearl choker, brilliant solitaire studs, and sleek gold bangle for unforgettable wedding elegance.',
-      image: '/images/products/bridal-comb-pearl-suite.jpg',
-      link: '/product/6af5d0d492b2657287d867ea',
-      tag: 'Bridal Suite',
-      price: '₦25,000'
-    },
-    
-    {
-      title: 'Mutheer by Arabiyat Prestige (Eau de Parfum)',
-      description: 'Genuine 100ml Eau de Parfum by Arabiyat Prestige. A captivating gourmand floral scent combining crisp pear, citrus zest, lush lilies, golden caramel, and Bourbon vanilla in an ornate collector bottle.',
-      image: '/images/products/mutheer-perfume.jpg',
-      link: '/product/6af5d0d492b2657287d867ee',
-      tag: 'Prestige Fragrance',
-      price: '₦34,500'
-    },
-    {
-      title: 'Opulent Oud by Lattafa (100ml EDP)',
-      description: 'Authentic Middle Eastern prestige perfume featuring dark Cambodian oud, warm amber, oakmoss, and regal spices in a lavish embossed flacon.',
-      image: '/images/products/opulent-oud-perfume.jpg',
-      link: '/product/6af5d0d492b2657287d867f0',
-      tag: 'Lattafa Arabian Oud',
-      price: '₦32,000'
-    },
-    {
-      title: 'Ishq Al Shuyukh Silver by Lattafa Pride',
-      description: 'Pride collector edition 100ml EDP blending fresh bergamot, zesty pineapple, black pepper, cedarwood, and rich amberwood encased in a sculpted silver dagger flacon.',
-      image: '/images/products/ishq-al-shuyukh-silver.jpg',
-      link: '/product/6af5d0d492b2657287d867f2',
-      tag: 'Pride Edition',
-      price: '₦38,000'
-    }
-  ];
+  const { addToCart } = useCart();
+  const [addedId, setAddedId] = useState(null);
+
+  const formattedPrice = (price) =>
+    new Intl.NumberFormat('en-NG', {
+      style: 'currency',
+      currency: 'NGN',
+      maximumFractionDigits: 0
+    }).format(price);
+
+  const handleQuickAdd = (product, e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const defaultSize = product.sizes?.[0] || 'Standard';
+    addToCart(product, 1, defaultSize);
+    setAddedId(product._id);
+    setTimeout(() => setAddedId(null), 1800);
+  };
 
   return (
     <div className="min-h-screen bg-[#FAF4ED] py-12 sm:py-20 border-b border-[#DCC8A9]/50">
@@ -67,52 +36,115 @@ export default function CollectionsPage() {
           </h1>
           <div className="w-16 h-0.5 bg-[#C5A477] mx-auto mt-4 mb-3" />
           <p className="text-sm text-[#7A4D27] font-light">
-            Each curated series captures a distinct facet of modern feminine grace and timeless jewelry styling.
+            Each curated series captures a distinct facet of modern feminine grace, fine Swiss horology, and prestigious Arabian perfumery.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {collections.map((col, idx) => (
-            <div
-              key={idx}
-              className="group bg-[#FFF9F1] rounded-2xl border border-[#DCC8A9] overflow-hidden shadow-lux hover:shadow-lux-hover transition-all flex flex-col justify-between"
-            >
-              <div className="relative aspect-video overflow-hidden">
-                <img
-                  src={col.image}
-                  alt={col.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <span className="absolute top-4 left-4 px-3 py-1 bg-[#5A3517] text-[#F3CD97] text-[10px] uppercase font-bold tracking-widest rounded shadow-sm">
-                  {col.tag}
-                </span>
-              </div>
+          {FEATURED_CATALOG_PRODUCTS.map((product) => {
+            const currentPrice =
+              product.discountPrice > 0 && product.discountPrice < product.price
+                ? product.discountPrice
+                : product.price;
 
-              <div className="p-6 sm:p-8 space-y-3 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 className="font-serif text-2xl font-semibold text-[#5A3517] group-hover:text-[#E98B50] transition-colors">
-                    {col.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#7A4D27] font-light leading-relaxed mt-2">
-                    {col.description}
-                  </p>
-                </div>
+            const whatsAppUrl = `https://wa.me/2347064226765?text=${encodeURIComponent(
+              `Hello Heeba, I would like to order *${product.name}* (${formattedPrice(currentPrice)}) from ADORNE BY HEEBA ✨. Please confirm availability and send payment details.`
+            )}`;
 
-                <div className="pt-4 border-t border-[#DCC8A9]/60 flex items-center justify-between">
-                  <span className="font-semibold text-sm text-[#E98B50]">
-                    {col.price}
+            return (
+              <div
+                key={product._id}
+                className="group bg-[#FFF9F1] rounded-2xl border border-[#DCC8A9] overflow-hidden shadow-lux hover:shadow-lux-hover transition-all flex flex-col justify-between"
+              >
+                {/* Image Link */}
+                <Link
+                  to={`/product/${product._id}`}
+                  className="relative aspect-video overflow-hidden block bg-[#F7EBDD]/40"
+                >
+                  <img
+                    src={product.images[0]?.url}
+                    alt={product.name}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute top-4 left-4 px-3 py-1 bg-[#5A3517] text-[#F3CD97] text-[10px] uppercase font-bold tracking-widest rounded shadow-sm">
+                    {product.category}
                   </span>
-                  <Link
-                    to={col.link}
-                    className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#5A3517] group-hover:text-[#E98B50] transition-colors"
-                  >
-                    <span>Shop Selection</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                  </Link>
+                </Link>
+
+                {/* Content */}
+                <div className="p-6 sm:p-8 space-y-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <Link to={`/product/${product._id}`}>
+                      <h3 className="font-serif text-2xl font-semibold text-[#5A3517] hover:text-[#E98B50] transition-colors">
+                        {product.name}
+                      </h3>
+                    </Link>
+                    <p className="text-xs sm:text-sm text-[#7A4D27] font-light leading-relaxed mt-2 line-clamp-3">
+                      {product.description}
+                    </p>
+                  </div>
+
+                  {/* Actions & Price */}
+                  <div className="pt-4 border-t border-[#DCC8A9]/60 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <span className="font-serif text-xl font-bold text-[#5A3517] block">
+                          {formattedPrice(currentPrice)}
+                        </span>
+                        {product.discountPrice > 0 && product.discountPrice < product.price && (
+                          <span className="text-xs text-[#7A4D27] line-through">
+                            {formattedPrice(product.price)}
+                          </span>
+                        )}
+                      </div>
+
+                      <Link
+                        to={`/product/${product._id}`}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#5A3517] hover:text-[#E98B50] transition-colors pb-0.5 border-b border-[#C5A477]"
+                      >
+                        <span>View Details</span>
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={(e) => handleQuickAdd(product, e)}
+                        className={`py-2.5 px-3 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 ${
+                          addedId === product._id
+                            ? 'bg-emerald-700 text-white'
+                            : 'bg-[#F3CD97] hover:bg-[#E8BE82] text-[#5A3517]'
+                        }`}
+                      >
+                        {addedId === product._id ? (
+                          <>
+                            <CheckCircle className="w-4 h-4" />
+                            <span>Added!</span>
+                          </>
+                        ) : (
+                          <>
+                            <ShoppingBag className="w-4 h-4" />
+                            <span>Add to Bag</span>
+                          </>
+                        )}
+                      </button>
+
+                      <a
+                        href={whatsAppUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="py-2.5 px-3 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-semibold uppercase tracking-wider rounded-lg transition-all flex items-center justify-center gap-1.5 text-center"
+                      >
+                        <WhatsApp className="w-4 h-4 text-white" />
+                        <span>WhatsApp</span>
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>

@@ -56,11 +56,11 @@ const storeSettingSchema = new mongoose.Schema(
     },
     announcementBar: {
       type: String,
-      default: '✨ Complimentary Luxury Gift Packaging on All Orders | Secure Bank Transfer'
+      default: ''
     },
     announcementActive: {
       type: Boolean,
-      default: true
+      default: false
     },
     standardShippingFee: {
       type: Number,

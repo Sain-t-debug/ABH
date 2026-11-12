@@ -21,13 +21,10 @@ import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
 import api from '../../services/api';
 
-const DEFAULT_ANNOUNCEMENT =
-  'Complimentary Luxury Gift Packaging on All Orders • Direct Offline Bank Transfer Verification';
-
 export default function Navbar() {
   const [announcement, setAnnouncement] = useState({
-    text: DEFAULT_ANNOUNCEMENT,
-    active: true
+    text: '',
+    active: false
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -50,7 +47,7 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Load the seller-configured announcement bar (falls back to defaults)
+  // Load seller-configured announcement if explicitly provided
   useEffect(() => {
     let cancelled = false;
 
@@ -59,13 +56,15 @@ export default function Navbar() {
       .then((res) => {
         if (cancelled || !res?.settings) return;
         const settings = res.settings;
-        setAnnouncement({
-          text: settings.announcementBar || DEFAULT_ANNOUNCEMENT,
-          active: settings.announcementActive !== false
-        });
+        if (settings.announcementBar && settings.announcementActive) {
+          setAnnouncement({
+            text: settings.announcementBar,
+            active: true
+          });
+        }
       })
       .catch(() => {
-        // Keep the default announcement if the API is unavailable
+        // No announcement if API is unavailable
       });
 
     return () => {
@@ -122,10 +121,10 @@ export default function Navbar() {
 
       {/* Main Navigation Bar */}
       <nav
-        className={`w-full max-w-full transition-all duration-300 border-b border-[#DCC8A9]/50 ${
+        className={`w-full max-w-full transition-colors duration-200 border-b border-[#DCC8A9]/50 py-3 sm:py-3.5 ${
           isScrolled
-            ? 'bg-[#FAF4ED]/95 backdrop-blur-md shadow-lux py-2.5 sm:py-3'
-            : 'bg-[#FAF4ED] py-3 sm:py-4'
+            ? 'bg-[#FAF4ED]/95 backdrop-blur-md shadow-lux'
+            : 'bg-[#FAF4ED]'
         }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
@@ -565,7 +564,7 @@ export default function Navbar() {
                 <span>WhatsApp Boutique Concierge</span>
               </a>
               <p className="text-[10px] text-center text-[#7A4D27] tracking-wide pt-1">
-                Verified Bank Transfer &bull; Complimentary Gift Box &bull; Nationwide Dispatch
+                Verified Boutique Pieces &bull; Nationwide Dispatch
               </p>
             </div>
           </div>

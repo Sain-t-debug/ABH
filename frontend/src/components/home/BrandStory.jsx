@@ -47,13 +47,13 @@ export default function BrandStory() {
               <span className="italic text-[#C5A477]">A Lot Of You</span>
             </h2>
 
-             
+            <div className="space-y-4 text-sm sm:text-base text-[#7A4D27] font-light leading-relaxed">
               <p>
-                At <strong>ADORNE BY HEEBA</strong>, We belive that the right accessory does more than mor than complete an outfit, it adds a little sparkle to the moments that make life beautiful. 
+                At <strong>ADORNE BY HEEBA</strong>, We believe that the right accessory does more than complete an outfit—it adds a little sparkle to the moments that make life beautiful.
               </p>
 
               <p>
-                our collection is thoughtfully curated for everyone who apreciate simplicity, elegance and timeless style. From every day jewelry and statement pieces to wristwatches and bridal accessories, we bring ou beautiful finds for every moods, occasions, and versions of you.
+                Our collection is thoughtfully curated for everyone who appreciates simplicity, elegance and timeless style. From everyday jewelry and statement pieces to wristwatches and bridal accessories, we bring you beautiful finds for every mood, occasion, and version of you.
               </p>
 
               <p>

@@ -10,21 +10,24 @@ import {
   ChevronRight,
   ArrowRight,
   Plus,
-  Minus
+  Minus,
+  WhatsApp
 } from '../components/common/Icons';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 import { resolveImageUrl, handleImageError } from '../utils/imageUtils';
+import { findFeaturedProduct } from '../data/featuredCatalog';
 
 export default function ProductDetailPage() {
   const { id } = useParams();
-  const [product, setProduct] = useState(null);
+  const fallbackProduct = findFeaturedProduct(id);
+  const [product, setProduct] = useState(fallbackProduct);
   const [reviews, setReviews] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!fallbackProduct);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
-  const [selectedSize, setSelectedSize] = useState('');
+  const [selectedSize, setSelectedSize] = useState(fallbackProduct?.sizes?.[0] || '');
   const [quantity, setQuantity] = useState(1);
 
   // Review Form state
@@ -39,11 +42,19 @@ export default function ProductDetailPage() {
   const { user, isAuthenticated } = useAuth();
 
   useEffect(() => {
+    let isCancelled = false;
+    const initialMatch = findFeaturedProduct(id);
+    if (initialMatch) {
+      setProduct(initialMatch);
+      if (initialMatch.sizes?.length > 0 && !selectedSize) {
+        setSelectedSize(initialMatch.sizes[0]);
+      }
+    }
+
     const fetchProductData = async () => {
-      setLoading(true);
       try {
         const res = await api.getProduct(id);
-        if (res.success && res.product) {
+        if (!isCancelled && res.success && res.product) {
           setProduct(res.product);
           setReviews(res.reviews || []);
           if (res.product.sizes?.length > 0) {
@@ -51,13 +62,23 @@ export default function ProductDetailPage() {
           }
         }
       } catch (err) {
-        console.warn('Failed to load product details:', err.message);
+        if (!isCancelled) {
+          console.warn('Backend product fetch notice (using catalog data):', err.message);
+          if (initialMatch) {
+            setProduct(initialMatch);
+          }
+        }
       } finally {
-        setLoading(false);
+        if (!isCancelled) {
+          setLoading(false);
+        }
       }
     };
 
     fetchProductData();
+    return () => {
+      isCancelled = true;
+    };
   }, [id]);
 
   if (loading) {
@@ -103,6 +124,16 @@ export default function ProductDetailPage() {
     if (!isOutOfStock) {
       addToCart(product, quantity, selectedSize || 'Standard');
     }
+  };
+
+  const buildDirectWhatsAppUrl = () => {
+    const currentPrice =
+      product.discountPrice > 0 && product.discountPrice < product.price
+        ? product.discountPrice
+        : product.price;
+    const itemTotal = currentPrice * quantity;
+    const msg = `Hello Heeba, I would like to order *${product.name}* from ADORNE BY HEEBA ✨\n\n• Unit Price: ${formattedPrice(currentPrice)}\n• Quantity: ${quantity}${selectedSize ? `\n• Size/Variant: ${selectedSize}` : ''}\n• Total Amount: ${formattedPrice(itemTotal)}\n\nPlease confirm availability and provide payment details. Thank you!`;
+    return `https://wa.me/2347064226765?text=${encodeURIComponent(msg)}`;
   };
 
   const handleReviewSubmit = async (e) => {
@@ -352,6 +383,27 @@ export default function ProductDetailPage() {
                   <ShoppingBag className="w-4 h-4" />
                   <span>{isOutOfStock ? 'Sold Out' : 'Add to Shopping Bag'}</span>
                 </button>
+              </div>
+
+              {/* Instant WhatsApp Order Button */}
+              <div className="pt-2">
+                <a
+                  href={buildDirectWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3.5 px-6 rounded-lg font-bold text-xs tracking-wider uppercase transition-all shadow-sm bg-[#25D366] hover:bg-[#20ba59] text-white flex items-center justify-center gap-2 text-center"
+                >
+                  <WhatsApp className="w-4 h-4 text-white" />
+                  <span>
+                    Buy via WhatsApp (
+                    {formattedPrice(
+                      (product.discountPrice > 0 && product.discountPrice < product.price
+                        ? product.discountPrice
+                        : product.price) * quantity
+                    )}
+                    )
+                  </span>
+                </a>
               </div>
 
               {/* Direct Offline Payment Assurance */}

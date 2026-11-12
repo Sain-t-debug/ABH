@@ -38,7 +38,7 @@ export default function PromoCTA() {
         </div>
 
         <p className="text-xs text-[#7A4D27]/80 tracking-wider uppercase mt-8">
-          Seamless Direct Bank Transfer Verification &bull; Complimentary Gift Box &bull; Nationwide Dispatch
+          Curated Luxury Jewelry &bull; Authentic Swiss Watches &bull; Nationwide Dispatch
         </p>
       </div>
     </section>

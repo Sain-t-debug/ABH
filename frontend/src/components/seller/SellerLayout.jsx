@@ -62,9 +62,10 @@ export default function SellerLayout({ children }) {
   const menuItems = [
     { name: 'Dashboard Overview', path: '/seller', icon: ShieldCheck },
     { name: 'Product Catalog', path: '/seller/products', icon: ShoppingBag },
+    { name: 'Featured Catalog', path: '/seller/featured', icon: Sparkles },
     { name: 'Orders & Payments', path: '/seller/orders', icon: PackageCheck },
     { name: 'Review Moderation', path: '/seller/reviews', icon: Star },
-    { name: 'Store & Bank Settings', path: '/seller/settings', icon: Sparkles }
+    { name: 'Store & Bank Settings', path: '/seller/settings', icon: SlidersHorizontal }
   ];
 
   return (

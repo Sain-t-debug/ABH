@@ -23,6 +23,7 @@ import CollectionsPage from './pages/CollectionsPage';
 import SellerLayout from './components/seller/SellerLayout';
 import SellerDashboard from './pages/seller/SellerDashboard';
 import SellerProducts from './pages/seller/SellerProducts';
+import SellerFeaturedCatalog from './pages/seller/SellerFeaturedCatalog';
 import SellerOrders from './pages/seller/SellerOrders';
 import SellerReviews from './pages/seller/SellerReviews';
 import SellerSettings from './pages/seller/SellerSettings';
@@ -90,6 +91,7 @@ export default function App() {
         {/* ── Seller routes (SellerLayout handles its own auth guard) ── */}
         <Route path="/seller" element={<SellerLayout><SellerDashboard /></SellerLayout>} />
         <Route path="/seller/products" element={<SellerLayout><SellerProducts /></SellerLayout>} />
+        <Route path="/seller/featured" element={<SellerLayout><SellerFeaturedCatalog /></SellerLayout>} />
         <Route path="/seller/orders" element={<SellerLayout><SellerOrders /></SellerLayout>} />
         <Route path="/seller/reviews" element={<SellerLayout><SellerReviews /></SellerLayout>} />
         <Route path="/seller/settings" element={<SellerLayout><SellerSettings /></SellerLayout>} />

@@ -192,8 +192,7 @@ export default function RegisterPage() {
                   className="w-full p-2 bg-[#FAF4ED] border border-[#DCC8A9] rounded-lg text-[#5A3517] focus:outline-none focus:border-[#C5A477]"
                 >
                   <option value="Lagos">Lagos</option>
-                  <option value="Abuja FCT">Abuja FCT</option>
-                  <option value="Rivers">Rivers</option>
+                  <option value="Osun">Osun</option>
                   <option value="Oyo">Oyo</option>
                   <option value="Ogun">Ogun</option>
                   <option value="Other Nigeria">Other Nigerian State</option>

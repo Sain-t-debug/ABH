@@ -16,26 +16,26 @@ export default function BridalSection() {
             <div className="space-y-4">
               <div className="rounded-xl overflow-hidden shadow-2xl border border-[#C5A477]/30">
                 <img
-                  src="https://images.unsplash.com/photo-1543290954-bc6c73335685?auto=format&fit=crop&w=800&q=80"
-                  alt="Royal Bridal Choker"
+                  src="/images/products/bridal-comb-pearl-suite.jpg"
+                  alt="Bridal Crystal Comb & Freshwater Pearl Suite"
                   className="w-full h-64 sm:h-72 object-cover hover:scale-105 transition-transform duration-500"
                 />
               </div>
               <div className="bg-[#3D230E] p-4 rounded-xl border border-[#C5A477]/30 text-center">
-                <p className="font-serif text-2xl font-bold text-[#F3CD97]">Bespoke</p>
-                <p className="text-xs uppercase tracking-widest text-[#C5A477]">Bridal Suites</p>
+                <p className="font-serif text-xl sm:text-2xl font-bold text-[#F3CD97]">Crystal & Pearls</p>
+                <p className="text-xs uppercase tracking-widest text-[#C5A477]">Bridal Hair & Suite</p>
               </div>
             </div>
 
             <div className="space-y-4 pt-6">
               <div className="bg-[#3D230E] p-4 rounded-xl border border-[#C5A477]/30 text-center">
-                <p className="font-serif text-2xl font-bold text-[#F3CD97]">AAAAA</p>
-                <p className="text-xs uppercase tracking-widest text-[#C5A477]">Simulated Diamonds</p>
+                <p className="font-serif text-xl sm:text-2xl font-bold text-[#F3CD97]">Pavé Crystal</p>
+                <p className="text-xs uppercase tracking-widest text-[#C5A477]">In Signature Gift Box</p>
               </div>
               <div className="rounded-xl overflow-hidden shadow-2xl border border-[#C5A477]/30">
                 <img
-                  src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80"
-                  alt="Bridal Pearl Comb"
+                  src="/images/products/spiral-pendant-necklace.jpg"
+                  alt="Spiral Pavé Crystal Pendant Necklace in Luxury Gift Box"
                   className="w-full h-64 sm:h-72 object-cover hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -55,21 +55,21 @@ export default function BridalSection() {
             </h2>
 
             <p className="text-sm sm:text-base text-[#FAF4ED]/80 leading-relaxed font-light">
-              Celebrate your milestone moment with jewelry that commands unforgettable admiration. Designed for traditional royal weddings, registry vows, and grand receptions, our bridal suites blend sparkling brilliance with lightweight, comfortable wear.
+              Celebrate your milestone moment with jewelry that commands unforgettable admiration. Thoughtfully sourced and curated by Heeba for royal weddings, traditional ceremonies, and grand receptions—featuring sparkling crystal hair vines, lustrous multi-strand freshwater pearls, and radiant pavé pendants presented in satin gift boxes.
             </p>
 
             <ul className="space-y-3 text-sm text-[#FAF4ED]/90 pt-2">
               <li className="flex items-center gap-3">
                 <div className="w-2 h-2 rounded-full bg-[#F3CD97]" />
-                <span>Bridal Jewelry Set</span>
+                <span>Marquise Crystal Leaf Bridal Hair Comb &amp; Pearl Choker</span>
               </li>
               <li className="flex items-center gap-3">
                 <div className="w-2 h-2 rounded-full bg-[#F3CD97]" />
-                <span>Bridal Hair Accessory</span>
+                <span>Spiral Pavé Crystal Pendant in Signature Bow Box</span>
               </li>
               <li className="flex items-center gap-3">
                 <div className="w-2 h-2 rounded-full bg-[#F3CD97]" />
-                <span>Bridal Fragrance</span>
+                <span>Exquisite Bridal Arabian Fragrances &amp; Swiss Watches</span>
               </li>
             </ul>
 

@@ -27,22 +27,22 @@ export default function PerfumeSection() {
             <div className="w-16 h-0.5 bg-[#C5A477]" />
 
             <p className="text-sm sm:text-base text-[#7A4D27] leading-relaxed font-light">
-              Introducing the ADORNE fragrance sanctuary. Formulated with rare aged Cambodian white oud, velvety Damascus rose, and warm Bourbon vanilla. Hand-poured at an ultra-potent 30% Extrait de Parfum concentration to harmonize seamlessly with our gold jewelry.
+              Experience the ADORNE fragrance vault. Retailed by Heeba, we bring you 100% authentic Arabian perfumes from premier Middle Eastern perfumeries—featuring <strong>Mutheer by Arabiyat Prestige</strong> with delicate pear, caramel and floral amber, alongside <strong>Opulent Oud</strong> and <strong>Ishq Al Shuyukh Silver</strong> by <strong>Lattafa</strong> for intoxicating, day-to-night sillage.
             </p>
 
             {/* Benefit Badges */}
             <div className="grid grid-cols-3 gap-3 pt-2">
               <div className="p-3.5 rounded-xl bg-[#FAF4ED] border border-[#DCC8A9] text-center">
-                <p className="font-serif text-lg font-bold text-[#5A3517]">30%</p>
-                <p className="text-[10px] uppercase tracking-wider text-[#C5A477] font-semibold">Oil Concentration</p>
+                <p className="font-serif text-lg font-bold text-[#5A3517]">100%</p>
+                <p className="text-[10px] uppercase tracking-wider text-[#C5A477] font-semibold">Authentic Brands</p>
               </div>
               <div className="p-3.5 rounded-xl bg-[#FAF4ED] border border-[#DCC8A9] text-center">
                 <p className="font-serif text-lg font-bold text-[#5A3517]">14+ Hrs</p>
                 <p className="text-[10px] uppercase tracking-wider text-[#C5A477] font-semibold">Magnetic Sillage</p>
               </div>
               <div className="p-3.5 rounded-xl bg-[#FAF4ED] border border-[#DCC8A9] text-center">
-                <p className="font-serif text-lg font-bold text-[#5A3517]">Pure Oud</p>
-                <p className="text-[10px] uppercase tracking-wider text-[#C5A477] font-semibold">Rare Botanicals</p>
+                <p className="font-serif text-lg font-bold text-[#5A3517]">Prestige</p>
+                <p className="text-[10px] uppercase tracking-wider text-[#C5A477] font-semibold">Arabian Editions</p>
               </div>
             </div>
 
@@ -62,26 +62,26 @@ export default function PerfumeSection() {
             <div className="space-y-4">
               <div className="rounded-2xl overflow-hidden shadow-lux border border-[#DCC8A9] group">
                 <img
-                  src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80"
-                  alt="Luxury Oud Perfume"
+                  src="/images/products/mutheer-perfume.jpg"
+                  alt="Mutheer by Arabiyat Prestige Eau de Parfum"
                   className="w-full h-64 sm:h-72 object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
               <div className="bg-[#FAF4ED] p-4 rounded-xl border border-[#DCC8A9] text-center">
-                <p className="font-serif text-base font-bold text-[#5A3517]">Sultana Rose & White Oud</p>
-                <p className="text-[10px] uppercase tracking-widest text-[#C5A477] font-medium">Extrait de Parfum</p>
+                <p className="font-serif text-base font-bold text-[#5A3517]">Mutheer &bull; Arabiyat</p>
+                <p className="text-[10px] uppercase tracking-widest text-[#C5A477] font-medium">Pear, Amber &amp; Vanilla</p>
               </div>
             </div>
 
             <div className="space-y-4 pt-6">
               <div className="bg-[#FAF4ED] p-4 rounded-xl border border-[#DCC8A9] text-center">
-                <p className="font-serif text-base font-bold text-[#5A3517]">Smoked Amber Elixir</p>
-                <p className="text-[10px] uppercase tracking-widest text-[#C5A477] font-medium">Warm Vanilla & Spices</p>
+                <p className="font-serif text-base font-bold text-[#5A3517]">Opulent Oud &bull; Lattafa</p>
+                <p className="text-[10px] uppercase tracking-widest text-[#C5A477] font-medium">Dark Woods &amp; Royal Amber</p>
               </div>
               <div className="rounded-2xl overflow-hidden shadow-lux border border-[#DCC8A9] group">
                 <img
-                  src="https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=800&q=80"
-                  alt="Amber Perfume Bottle"
+                  src="/images/products/opulent-oud-perfume.jpg"
+                  alt="Opulent Oud by Lattafa Eau de Parfum"
                   className="w-full h-64 sm:h-72 object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>

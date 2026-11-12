@@ -5,39 +5,52 @@ import { ArrowRight, Sparkles } from '../components/common/Icons';
 export default function CollectionsPage() {
   const collections = [
     {
-      title: 'The Royal Bridal Sanctuary',
-      description: 'Chokers, tiaras, and matching earring suites crafted with sparkling simulated diamonds for your once-in-a-lifetime walk down the aisle.',
-      image: 'https://images.unsplash.com/photo-1543290954-bc6c73335685?auto=format&fit=crop&w=800&q=80',
+      title: 'Dexcar Datejust Automatic Swiss Watch',
+      description: 'Authentic DEXCAR Swiss-Made Datejust watch featuring a pink mother-of-pearl dial, diamond indices, ruby-accented bezel, and two-tone jubilee bracelet. Includes official verification QR card and presentation box. Sold by ADORNE BY HEEBA.',
+      image: '/images/products/dexcar-watch.jpg',
+      link: '/shop?category=More+Accessories',
+      tag: 'Swiss Timepiece',
+      price: '₦42,000'
+    },
+    {
+      title: 'Everyday Minimalist 18K Gold Suite',
+      description: 'Complete 5-piece tarnish-resistant gold jewelry suite: round disc pendant necklace, golden orb studs, classic polished gold band, huggie hoops, and satellite beaded bracelet. 100% waterproof and hypoallergenic.',
+      image: '/images/products/gold-jewelry-collection.jpg',
+      link: '/shop?category=Necklaces',
+      tag: '18K Gold Essentials',
+      price: '₦48,000'
+    },
+    {
+      title: 'Bridal Marquise Crystal Comb & Pearl Suite',
+      description: 'Regal bridal set featuring a sparkling marquise crystal leaf hair vine comb, paired with a layered freshwater pearl choker, brilliant solitaire studs, and sleek 18K gold bangle for unforgettable wedding elegance.',
+      image: '/images/products/bridal-comb-pearl-suite.jpg',
       link: '/shop?category=Bridal+Collection',
-      tag: 'Haute Bridal'
+      tag: 'Haute Bridal Suite',
+      price: '₦58,000'
     },
     {
-      title: 'Everyday Parisian Essentials',
-      description: 'Chunky croissant rings, lightweight hollow hoops, and flat liquid herringbone chains that elevate plain tees or bespoke tailoring.',
-      image: 'https://images.unsplash.com/photo-1603561596112-0a132b757442?auto=format&fit=crop&w=800&q=80',
-      link: '/shop?category=Rings',
-      tag: 'Everyday Minimalist'
+      title: 'Spiral Pavé Crystal Pendant in Signature Gift Box',
+      description: 'Mesmerizing spiral swirl pendant handset with shimmering pavé cubic zirconia crystals on an 18K gold chain, presented in an embossed cream gift box with a luxurious champagne satin bow.',
+      image: '/images/products/spiral-pendant-necklace.jpg',
+      link: '/shop?category=Necklaces',
+      tag: 'Gifting Masterpiece',
+      price: '₦25,000'
     },
     {
-      title: 'Freshwater Baroque Pearls',
-      description: 'Grade-A Keshi cultured pearls paired with 18K gold paperclip links. Organic, lustrous, and timelessly modern.',
-      image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80',
-      link: '/shop?category=Earrings',
-      tag: 'Natural Luster'
-    },
-    {
-      title: 'Summer Pools & Tropical Anklets',
-      description: '100% waterproof and sweat-resistant titanium gold anklets that never tarnish in salt water or tropical Lagos sunshine.',
-      image: 'https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?auto=format&fit=crop&w=800&q=80',
-      link: '/shop?category=Anklets',
-      tag: 'Waterproof 18K'
-    },
-    {
-      title: 'The Royal Fragrance & Oud Sanctuary',
-      description: 'Artisanal Extrait de Parfum and Arabian Oud blends designed with 30% oil concentration to linger with enchanting magnetic sillage from dawn to dusk.',
-      image: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80',
+      title: 'Mutheer by Arabiyat Prestige (Eau de Parfum)',
+      description: 'Genuine 100ml Eau de Parfum by Arabiyat Prestige. A captivating gourmand floral scent combining crisp pear, citrus zest, lush lilies, golden caramel, and Bourbon vanilla in an ornate collector bottle.',
+      image: '/images/products/mutheer-perfume.jpg',
       link: '/shop?category=Perfumes',
-      tag: 'Haute Parfumerie'
+      tag: 'Prestige Fragrance',
+      price: '₦34,500'
+    },
+    {
+      title: 'Opulent Oud & Ishq Al Shuyukh Silver by Lattafa',
+      description: 'Authentic Middle Eastern prestige perfumes including Opulent Oud (dark Cambodian oud, warm amber and spices) and Ishq Al Shuyukh Silver (fresh bergamot, black pepper and pineapple with sculpted dagger flacon).',
+      image: '/images/products/opulent-oud-perfume.jpg',
+      link: '/shop?category=Perfumes',
+      tag: 'Lattafa Arabian Oud',
+      price: 'From ₦32,000'
     }
   ];
 
@@ -84,12 +97,15 @@ export default function CollectionsPage() {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#DCC8A9]/60">
+                <div className="pt-4 border-t border-[#DCC8A9]/60 flex items-center justify-between">
+                  <span className="font-semibold text-sm text-[#E98B50]">
+                    {col.price}
+                  </span>
                   <Link
                     to={col.link}
                     className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#5A3517] group-hover:text-[#E98B50] transition-colors"
                   >
-                    <span>Explore Collection</span>
+                    <span>Shop Selection</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>

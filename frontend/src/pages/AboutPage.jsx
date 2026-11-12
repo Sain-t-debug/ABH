@@ -10,14 +10,14 @@ export default function AboutPage() {
         <div className="text-center space-y-4 max-w-2xl mx-auto">
           <LotusLogo variant="stacked" size="lg" className="mx-auto" />
           <p className="text-xs uppercase tracking-[0.3em] font-semibold text-[#C5A477]">
-            The House of Heeba
+            The Boutique of Heeba
           </p>
           <h1 className="font-serif text-3xl sm:text-5xl text-[#5A3517] font-normal">
             Where Everyday Grace Meets Enduring Brilliance
           </h1>
           <div className="w-16 h-0.5 bg-[#C5A477] mx-auto" />
           <p className="text-sm text-[#7A4D27] leading-relaxed font-light">
-            Founded with an unwavering passion for fine accessories that inspire effortless confidence. Every piece in our boutique is chosen to adorn you in your quiet mornings, powerful afternoons, and celebratory nights.
+            Founded with an unwavering passion for fine accessories and fragrances that inspire effortless confidence. As a dedicated seller, Heeba meticulously vets and sources authentic 18K gold-bonded jewelry, Dexcar Swiss-made timepieces, and genuine Arabian perfumes from world-renowned producers.
           </p>
         </div>
 
@@ -25,20 +25,20 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center bg-[#FFF9F1] rounded-2xl border border-[#DCC8A9] p-6 sm:p-12 shadow-lux">
           <div className="rounded-xl overflow-hidden border border-[#DCC8A9]">
             <img
-              src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=800&q=80"
-              alt="Jewelry Artistry"
+              src="/images/products/gold-jewelry-collection.jpg"
+              alt="18K Gold Jewelry Suite - Sold by ADORNE BY HEEBA"
               className="w-full h-80 object-cover"
             />
           </div>
           <div className="space-y-4 text-sm text-[#7A4D27] leading-relaxed font-light">
             <h2 className="font-serif text-2xl text-[#5A3517] font-normal">
-              Artistry Designed for Tropical Longevity
+              Trusted Curation for Tropical Longevity
             </h2>
             <p>
-              Traditional plated jewelry often falls victim to humidity and sweat, turning dark or losing its luster within weeks. ADORNE BY HEEBA revolutionized this experience by utilizing advanced PVD (Physical Vapor Deposition) 18K gold coating on surgical-grade stainless steel.
+              Traditional plated jewelry often falls victim to humidity and sweat, turning dark or losing its luster within weeks. ADORNE BY HEEBA addresses this by strictly selecting jewelry crafted with advanced PVD (Physical Vapor Deposition) 18K gold coating on surgical-grade stainless steel.
             </p>
             <p>
-              This state-of-the-art fusion creates jewelry that is 100% waterproof, sweat-proof, and tarnish-free, allowing our clients to wear their treasured pieces to the gym, the beach, or through Nigeria's tropical warmth with total peace of mind.
+              Heeba guarantees all jewelry sold in the boutique is 100% waterproof, sweat-proof, and tarnish-free—allowing our clients to wear their treasured pieces to work, special events, or through Nigeria's tropical warmth with total peace of mind.
             </p>
           </div>
         </div>

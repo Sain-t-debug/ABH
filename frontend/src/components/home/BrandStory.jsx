@@ -12,8 +12,8 @@ export default function BrandStory() {
             <div className="relative mx-auto max-w-sm sm:max-w-md">
               <div className="relative rounded-2xl overflow-hidden shadow-lux border-2 border-[#DCC8A9] bg-[#FFF9F1]">
                 <img
-                  src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80"
-                  alt="Crafting ADORNE BY HEEBA Jewelry"
+                  src="/images/products/gold-jewelry-collection.jpg"
+                  alt="Curated 18K Gold Jewelry Suite - Sold by ADORNE BY HEEBA"
                   className="w-full h-[400px] object-cover object-center"
                 />
               </div>
@@ -21,11 +21,11 @@ export default function BrandStory() {
               {/* Overlapping Quote Card */}
               <div className="absolute -bottom-4 right-0 sm:-bottom-6 sm:-right-6 bg-[#FFF9F1] p-4 sm:p-5 rounded-xl border border-[#C5A477] shadow-xl max-w-[270px] sm:max-w-xs">
                 <p className="font-serif italic text-sm text-[#5A3517] leading-relaxed">
-                  “Jewelry is not merely an ornament; it is an intimate reflection of your unique poise and grace.”
+                  “I hand-pick and sell only genuine, durable luxury pieces so you can wear elegance with absolute confidence.”
                 </p>
                 <div className="mt-2 flex items-center justify-between border-t border-[#DCC8A9]/50 pt-2">
                   <span className="text-[11px] font-bold text-[#E98B50] uppercase tracking-wider">Heeba</span>
-                  <span className="text-[10px] text-[#7A4D27] uppercase tracking-widest">Founder &amp; Designer</span>
+                  <span className="text-[10px] text-[#7A4D27] uppercase tracking-widest">Founder &amp; Seller</span>
                 </div>
               </div>
             </div>
@@ -35,20 +35,20 @@ export default function BrandStory() {
           <div className="lg:col-span-7 space-y-6 order-1 lg:order-2">
             <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] font-semibold text-[#C5A477]">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Our Heritage &amp; Philosophy</span>
+              <span>Our Boutique Philosophy</span>
             </div>
 
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#5A3517] font-normal leading-tight">
-              Crafted with Grace, <br />
-              <span className="italic text-[#C5A477]">Worn with Confidence</span>
+              Curated with Care, <br />
+              <span className="italic text-[#C5A477]">Sold with Integrity</span>
             </h2>
 
             <div className="space-y-4 text-sm sm:text-base text-[#7A4D27] font-light leading-relaxed">
               <p>
-                At <strong>ADORNE BY HEEBA</strong>, we believe luxury should be an intimate part of daily living, not reserved solely for infrequent occasions. Every curve, link, and bezel in our collection is curated to honor the multifaceted woman who moves seamlessly between boardroom poise, celebratory gatherings, and quiet rituals of self-love.
+                At <strong>ADORNE BY HEEBA</strong>, Heeba is your trusted seller and personal curator of everyday fine jewelry, genuine Dexcar Swiss-made timepieces, and authentic Arabian perfumes. Rather than manufacturing, she meticulously sources each product from verified artisans and prestigious fragrance houses across the globe.
               </p>
               <p>
-                We unite time-honored artisanal aesthetics with state-of-the-art PVD gold bonding technology—ensuring our pieces are hypoallergenic, waterproof, and completely tarnish-resistant in West Africa's tropical climate.
+                Every necklace, ring, and bridal accessory is personally checked for waterproof PVD gold bonding and enduring shine, ensuring you receive only authentic, tarnish-free luxury suited for West Africa's climate.
               </p>
             </div>
 

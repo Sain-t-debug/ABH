@@ -215,7 +215,7 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-[#FAF4ED]/50 pt-4">
           <p>&copy; {new Date().getFullYear()} ADORNE BY HEEBA. All rights reserved.</p>
           <p className="mt-2 sm:mt-0 tracking-wider">
-            Lagos &bull; Abuja &bull; Worldwide Shipping
+            Osun &bull; Ibadan &bull; Worldwide Shipping
           </p>
         </div>
       </div>

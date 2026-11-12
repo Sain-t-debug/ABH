@@ -12,6 +12,160 @@ const __dirname = path.dirname(__filename);
 dotenv.config({ path: path.join(__dirname, '../.env') });
 
 const sampleProducts = [
+  // 1. FEATURED WATCH
+  {
+    name: 'Dexcar Datejust Automatic Swiss Watch',
+    category: 'More Accessories',
+    price: 48500,
+    discountPrice: 42000,
+    stock: 5,
+    materials: ['Swiss Automatic Movement', 'Two-Tone 18K Gold & Stainless Steel Jubilee Bracelet', 'Fluted Diamond Bezel with 4 Ruby Baguettes', 'Pink Mother-of-Pearl Dial', 'Sapphire Glass with Cyclops Magnifier'],
+    sizes: ['Standard 36mm Case'],
+    isFeatured: true,
+    isNewArrival: true,
+    isBridal: false,
+    description: 'Authentic DEXCAR Swiss-Made Datejust Automatic watch, retailed and verified by ADORNE BY HEEBA. Masterfully engineered with a luminous pink mother-of-pearl dial, diamond indices, and four vivid ruby baguettes at the cardinal hours. Finished on an 18K yellow gold and stainless steel jubilee bracelet. Accompanied by official DEXCAR presentation box and authenticity QR card.',
+    images: [
+      {
+        url: '/images/products/dexcar-watch.jpg',
+        alt: 'Dexcar Datejust Automatic Swiss Watch',
+        isPrimary: true
+      }
+    ]
+  },
+
+  // 2. 18K GOLD MINIMALIST SUITE
+  {
+    name: 'Everyday Minimalist 18K Gold Suite',
+    category: 'Necklaces',
+    price: 54000,
+    discountPrice: 48000,
+    stock: 12,
+    materials: ['18K PVD Gold Plating', '316L Surgical Stainless Steel Core', 'Waterproof & Non-Tarnish'],
+    sizes: ['Complete 5-Piece Suite'],
+    isFeatured: true,
+    isNewArrival: true,
+    isBridal: false,
+    description: 'A complete 5-piece minimalist everyday luxury gold suite curated and sold by ADORNE BY HEEBA. Features a delicate round disc medallion pendant necklace, matching minimalist orb ball stud earrings, classic polished gold band ring, mini chunky huggie hoops, and a delicate beaded satellite chain bracelet. 100% tarnish-free and sweatproof.',
+    images: [
+      {
+        url: '/images/products/gold-jewelry-collection.jpg',
+        alt: 'Everyday Minimalist 18K Gold Suite',
+        isPrimary: true
+      }
+    ]
+  },
+
+  // 3. BRIDAL COMB & PEARL SUITE
+  {
+    name: 'Bridal Marquise Crystal Comb & Pearl Suite',
+    category: 'Bridal Collection',
+    price: 65000,
+    discountPrice: 58000,
+    stock: 6,
+    materials: ['Marquise Cut Faceted Crystals', 'Multi-strand Cultured Freshwater Pearls', '18K Gold Plated Wire', 'Solitaire Studs & Bangle'],
+    sizes: ['Full Bridal Set'],
+    isFeatured: true,
+    isNewArrival: true,
+    isBridal: true,
+    description: 'The definitive royal bridal jewelry suite sold by ADORNE BY HEEBA. Includes a sparkling marquise crystal leaf hair vine comb, paired with a layered freshwater cultured pearl choker, brilliant round solitaire studs, and a sleek gold bangle. Designed for unforgettable royal traditional weddings and receptions.',
+    images: [
+      {
+        url: '/images/products/bridal-comb-pearl-suite.jpg',
+        alt: 'Bridal Marquise Crystal Comb & Pearl Suite',
+        isPrimary: true
+      }
+    ]
+  },
+
+  // 4. SPIRAL PAVE PENDANT
+  {
+    name: 'Spiral Pavé Crystal Pendant Necklace',
+    category: 'Necklaces',
+    price: 28500,
+    discountPrice: 25000,
+    stock: 15,
+    materials: ['18K Yellow Gold Plating', 'Micro-Pavé Cubic Zirconia Crystals', 'Textured Designer Gift Box with Satin Bow'],
+    sizes: ['45cm Adjustable Chain'],
+    isFeatured: true,
+    isNewArrival: true,
+    isBridal: false,
+    description: 'An exquisite spiral swirl pendant handset with shimmering pavé crystals on an adjustable fine gold chain. Sourced and verified by ADORNE BY HEEBA, presented in a signature cream textured gift box wrapped with an elegant champagne satin bow.',
+    images: [
+      {
+        url: '/images/products/spiral-pendant-necklace.jpg',
+        alt: 'Spiral Pavé Crystal Pendant Necklace in Gift Box',
+        isPrimary: true
+      }
+    ]
+  },
+
+  // 5. MUTHEER PERFUME
+  {
+    name: 'Mutheer by Arabiyat Prestige (100ml EDP)',
+    category: 'Perfumes',
+    price: 38000,
+    discountPrice: 34500,
+    stock: 10,
+    materials: ['100ml Eau de Parfum', 'Top: Crisp Pear & Citrus', 'Heart: Lily of the Valley & Damascus Rose', 'Base: Amber, Toffee Caramel & Bourbon Vanilla'],
+    sizes: ['100ml'],
+    isFeatured: true,
+    isNewArrival: true,
+    isBridal: false,
+    description: 'Authentic Mutheer Eau de Parfum by Arabiyat Prestige, sold by ADORNE BY HEEBA. Encased in a graceful blush pink flacon with rose charm detail and an ornate gold-gilded collector box. A mesmerizing gourmand-floral blend of juicy pear, creamy caramel, velvety florals, and warm amber vanilla.',
+    images: [
+      {
+        url: '/images/products/mutheer-perfume.jpg',
+        alt: 'Mutheer by Arabiyat Prestige Eau de Parfum',
+        isPrimary: true
+      }
+    ]
+  },
+
+  // 6. OPULENT OUD PERFUME
+  {
+    name: 'Opulent Oud by Lattafa (100ml EDP)',
+    category: 'Perfumes',
+    price: 36000,
+    discountPrice: 32000,
+    stock: 14,
+    materials: ['100ml Eau de Parfum', 'Top: Dark Woody Notes & Saffron', 'Heart: Amber & Floral Heart', 'Base: Smoky Cambodian Oud & Cedarwood'],
+    sizes: ['100ml'],
+    isFeatured: true,
+    isNewArrival: false,
+    isBridal: false,
+    description: 'Genuine Opulent Oud Eau de Parfum by Lattafa Perfumes, retailed by ADORNE BY HEEBA. Features a dramatic midnight-black flacon adorned with a golden relief emblem and intricate filigree crown. A rich, magnetic oriental sillage of smoky oud, amber warmth, and spicy cedarwood.',
+    images: [
+      {
+        url: '/images/products/opulent-oud-perfume.jpg',
+        alt: 'Opulent Oud by Lattafa Eau de Parfum',
+        isPrimary: true
+      }
+    ]
+  },
+
+  // 7. ISHQ AL SHUYUKH SILVER PERFUME
+  {
+    name: 'Ishq Al Shuyukh Silver by Lattafa Pride (100ml EDP)',
+    category: 'Perfumes',
+    price: 42000,
+    discountPrice: 38000,
+    stock: 8,
+    materials: ['100ml Eau de Parfum (Pride Collector Edition)', 'Top: Bergamot & Lemon', 'Heart: Black Pepper & Pineapple', 'Base: Amberwood, Cedarwood & Vanilla'],
+    sizes: ['100ml'],
+    isFeatured: true,
+    isNewArrival: true,
+    isBridal: false,
+    description: 'Authentic Ishq Al Shuyukh Silver by Lattafa Pride, proudly retailed by ADORNE BY HEEBA. Presented in a luxury gift box with silver lining and an iconic matte black bottle crowned with a sculpted chrome Arabian jambiya dagger. A sophisticated fresh-spicy oriental aroma designed for lasting projection.',
+    images: [
+      {
+        url: '/images/products/ishq-al-shuyukh-silver.jpg',
+        alt: 'Ishq Al Shuyukh Silver by Lattafa Pride',
+        isPrimary: true
+      }
+    ]
+  },
+
   // RINGS
   {
     name: 'Aurelia Emerald Cut Solitaire Ring',
@@ -511,35 +665,35 @@ const seedData = async () => {
     await Review.deleteMany({});
     const reviewsData = [
       {
-        product: insertedProducts[0]._id, // Aurelia Solitaire
+        product: insertedProducts[0]._id, // Dexcar Watch
         user: seller._id,
         rating: 5,
-        title: 'Breathtaking brilliance and weight!',
-        comment: 'I wore this to a special reception and received endless compliments. The gold finish looks identical to solid 18K gold and the stone clarity is unreal.',
+        title: 'Authentic Swiss precision & breathtaking luxury!',
+        comment: 'The pink mother-of-pearl dial and ruby accents on this Dexcar watch are even more stunning in person. Verified with the official QR card immediately. Outstanding service from Heeba!',
         status: 'approved'
       },
       {
-        product: insertedProducts[3]._id, // Cleo Hoops
+        product: insertedProducts[1]._id, // 18K Gold Suite
         user: seller._id,
         rating: 5,
-        title: 'Perfect everyday luxury',
-        comment: 'So lightweight that I forget I am wearing them, but so bold that they elevate even a plain white linen shirt. The packaging was stunning as well.',
+        title: 'Perfect 5-piece everyday luxury set',
+        comment: 'I wear the medallion necklace and ball studs every day. Zero tarnishing even in Lagos humidity. The packaging was stunning as well.',
         status: 'approved'
       },
       {
-        product: insertedProducts[6]._id, // Herringbone choker
-        user: seller._id,
-        rating: 5,
-        title: 'Smooth as silk on the skin',
-        comment: 'Zero kinking or hair-pulling. The bank transfer checkout process was straightforward and payment was verified promptly.',
-        status: 'approved'
-      },
-      {
-        product: insertedProducts[13]._id, // Noor bridal suite
+        product: insertedProducts[2]._id, // Bridal Comb & Pearl Suite
         user: seller._id,
         rating: 5,
         title: 'Made my bridal entrance unforgettable',
-        comment: 'Words cannot describe how majestic this suite looked under banquet hall chandeliers. Worth every single Naira. Truly bespoke craftsmanship!',
+        comment: 'Words cannot describe how majestic the crystal comb and freshwater pearl choker looked under banquet chandeliers. Truly royal quality!',
+        status: 'approved'
+      },
+      {
+        product: insertedProducts[4]._id, // Mutheer Perfume
+        user: seller._id,
+        rating: 5,
+        title: 'Incredible longevity and sweet sillage',
+        comment: 'Mutheer by Arabiyat Prestige is intoxicating! Sweet pear, velvety florals and warm caramel amber that lasts 14+ hours. Will buy more from Heeba.',
         status: 'approved'
       }
     ];

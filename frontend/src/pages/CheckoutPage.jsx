@@ -392,13 +392,9 @@ export default function CheckoutPage() {
                     className="w-full p-2.5 bg-[#FAF4ED] border border-[#DCC8A9] rounded-lg text-[#5A3517] focus:outline-none focus:border-[#C5A477]"
                   >
                     <option value="Lagos">Lagos</option>
-                    <option value="Abuja FCT">Abuja FCT</option>
-                    <option value="Rivers">Rivers (Port Harcourt)</option>
                     <option value="Oyo">Oyo (Ibadan)</option>
                     <option value="Ogun">Ogun</option>
-                    <option value="Kano">Kano</option>
-                    <option value="Enugu">Enugu</option>
-                    <option value="Delta">Delta</option>
+                    <option value="Delta">Osun</option>
                     <option value="Other Nigeria">Other Nigerian State</option>
                   </select>
                 </div>

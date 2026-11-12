@@ -56,8 +56,8 @@ export default function Hero() {
               {/* Main Lifestyle Image */}
               <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-[#FFF9F1] border border-[#DCC8A9]">
                 <img
-                  src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1000&q=85"
-                  alt="ADORNE BY HEEBA Fine Jewelry Model"
+                  src="/images/products/dexcar-watch.jpg"
+                  alt="DEXCAR Datejust Automatic Swiss Watch - Sold by ADORNE BY HEEBA"
                   className="w-full h-[440px] sm:h-[500px] object-cover object-center transform hover:scale-105 transition-transform duration-700"
                 />
 
@@ -65,14 +65,14 @@ export default function Hero() {
                 <div className="absolute bottom-4 left-4 right-4 bg-[#FFF9F1]/95 backdrop-blur-md p-3.5 rounded-xl border border-[#DCC8A9] shadow-lux flex items-center justify-between">
                   <div>
                     <span className="text-[10px] uppercase font-bold tracking-widest text-[#C5A477] block">
-                      Featured Masterpiece
+                      Featured Masterpiece &bull; Swiss Made
                     </span>
                     <span className="font-serif text-sm font-semibold text-[#5A3517]">
-                      Poedager Watch
+                      Dexcar Datejust Automatic Watch
                     </span>
                   </div>
                   <span className="font-semibold text-sm text-[#E98B50]">
-                    ₦26,000
+                    ₦42,000
                   </span>
                 </div>
               </div>

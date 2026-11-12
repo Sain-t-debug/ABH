@@ -43,20 +43,20 @@ export default function BrandStory() {
             </div>
 
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#5A3517] font-normal leading-tight">
-              Curated with Care, <br />
-              <span className="italic text-[#C5A477]">Sold with Integrity</span>
+              A Little Elegance, <br />
+              <span className="italic text-[#C5A477]">A Lot Of You</span>
             </h2>
 
-            <div className="space-y-4 text-sm sm:text-base text-[#7A4D27] font-light leading-relaxed">
+             
               <p>
-                At <strong>ADORNE BY HEEBA</strong>, A Little Elegance,A Lot Of You
-              </p>
-              <p>
-                At Adorne By Heeba, We belive that the right acceory does more than mor than complete an outfit, it adds a little sparkle to the moments that make life beautiful. 
+                At <strong>ADORNE BY HEEBA</strong>, We belive that the right accessory does more than mor than complete an outfit, it adds a little sparkle to the moments that make life beautiful. 
               </p>
 
               <p>
-                our collection is thoutfully curated for everyone who apreciate simplicity, elegance and timeless style. From every dayy jewellry and statement pieces to wristwatches and bridal accessories, we bring ou beautiful finds for every moods, occasions, and versions of you.
+                our collection is thoughtfully curated for everyone who apreciate simplicity, elegance and timeless style. From every day jewelry and statement pieces to wristwatches and bridal accessories, we bring ou beautiful finds for every moods, occasions, and versions of you.
+              </p>
+
+              <p>
                 <strong>Because elegance isn't always about making a statement. Sometimes it is in the little details.</strong>
               </p>
             </div>

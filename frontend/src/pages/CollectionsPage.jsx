@@ -6,11 +6,11 @@ export default function CollectionsPage() {
   const collections = [
     {
       title: 'Dexcar Datejust Automatic Swiss Watch',
-      description: 'Authentic DEXCAR Swiss-Made Datejust watch with two-tone jubilee bracelet, fluted bezel, and pink mother-of-pearl dial with diamond & ruby baguettes.',
+      description: 'Authentic DEXCAR Swiss-Made Datejust watch ',
       image: '/images/products/dexcar-watch.jpg',
       link: '/product/6af5d0d492b2657287d867e6',
       tag: 'Swiss Timepiece',
-      price: '₦42,000'
+      price: '₦30,000'
     },
     {
       title: 'Everyday Minimalist Gold Suite',
@@ -18,7 +18,7 @@ export default function CollectionsPage() {
       image: '/images/products/gold-jewelry-collection.jpg',
       link: '/product/6af5d0d492b2657287d867e8',
       tag: 'Gold Essentials',
-      price: '₦48,000'
+      price: '₦7,000'
     },
     {
       title: 'Bridal Marquise Crystal Comb & Pearl Suite',
@@ -26,16 +26,9 @@ export default function CollectionsPage() {
       image: '/images/products/bridal-comb-pearl-suite.jpg',
       link: '/product/6af5d0d492b2657287d867ea',
       tag: 'Bridal Suite',
-      price: '₦58,000'
-    },
-    {
-      title: 'Spiral Pavé Crystal Pendant Necklace',
-      description: 'Spiral pavé cubic zirconia crystal pendant necklace suspended on an adjustable chain, delivered in a signature textured bow gift box.',
-      image: '/images/products/spiral-pendant-necklace.jpg',
-      link: '/product/6af5d0d492b2657287d867ec',
-      tag: 'Gift Box Edition',
       price: '₦25,000'
     },
+    
     {
       title: 'Mutheer by Arabiyat Prestige (Eau de Parfum)',
       description: 'Genuine 100ml Eau de Parfum by Arabiyat Prestige. A captivating gourmand floral scent combining crisp pear, citrus zest, lush lilies, golden caramel, and Bourbon vanilla in an ornate collector bottle.',

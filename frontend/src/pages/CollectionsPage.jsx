@@ -6,15 +6,15 @@ export default function CollectionsPage() {
   const collections = [
     {
       title: 'Dexcar Datejust Automatic Swiss Watch',
-      description: 'Authentic DEXCAR Swiss-Made Datejust watch featuring a pink mother-of-pearl dial, diamond indices, ruby-accented bezel, and two-tone jubilee bracelet. Includes official verification QR card and presentation box. Sold by ADORNE BY HEEBA.',
+      description: 'Authentic DEXCAR Swiss-Made Datejust watch.',
       image: '/images/products/dexcar-watch.jpg',
       link: '/shop?category=More+Accessories',
       tag: 'Swiss Timepiece',
-      price: '₦42,000'
+      price: '₦25,000'
     },
     {
       title: 'Everyday Minimalist Gold Suite',
-      description: 'Complete 5-piece gold jewelry suite: round disc pendant necklace, golden orb studs, classic polished gold band, huggie hoops, and satellite beaded bracelet. Hypoallergenic and beautifully finished.',
+      description: 'Complete 5-piece gold jewelry suite: round disc pendant necklace, golden orb studs, classic polished gold band, huggie hoops, and satellite beaded bracelet.',
       image: '/images/products/gold-jewelry-collection.jpg',
       link: '/shop?category=Necklaces',
       tag: 'Gold Essentials',
@@ -22,19 +22,10 @@ export default function CollectionsPage() {
     },
     {
       title: 'Bridal Marquise Crystal Comb & Pearl Suite',
-      description: 'Regal bridal set featuring a sparkling marquise crystal leaf hair vine comb, paired with a layered freshwater pearl choker, brilliant solitaire studs, and sleek gold bangle for unforgettable wedding elegance.',
+      description: 'Regal bridal set featuring a sparkling marquise crystal leaf hair Clip, paired with a layered freshwater pearl choker, brilliant solitaire studs, and sleek gold bangle for unforgettable wedding elegance.',
       image: '/images/products/bridal-comb-pearl-suite.jpg',
       link: '/shop?category=Bridal+Collection',
-      tag: 'Haute Bridal Suite',
-      price: '₦58,000'
-    },
-    {
-      title: 'Spiral Pavé Crystal Pendant in Signature Gift Box',
-      description: 'Mesmerizing spiral swirl pendant handset with shimmering pavé cubic zirconia crystals on an adjustable gold chain, presented in an embossed cream gift box with a luxurious champagne satin bow.',
-      image: '/images/products/spiral-pendant-necklace.jpg',
-      link: '/shop?category=Necklaces',
-      tag: 'Gifting Masterpiece',
-      price: '₦25,000'
+      price: '₦7 ,000'
     },
     {
       title: 'Mutheer by Arabiyat Prestige (Eau de Parfum)',

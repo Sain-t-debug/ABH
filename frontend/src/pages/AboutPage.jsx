@@ -9,15 +9,13 @@ export default function AboutPage() {
         {/* Intro */}
         <div className="text-center space-y-4 max-w-2xl mx-auto">
           <LotusLogo variant="stacked" size="lg" className="mx-auto" />
-          <p className="text-xs uppercase tracking-[0.3em] font-semibold text-[#C5A477]">
-            The Boutique of Heeba
-          </p>
+          
           <h1 className="font-serif text-3xl sm:text-5xl text-[#5A3517] font-normal">
             Where Everyday Grace Meets Enduring Brilliance
           </h1>
           <div className="w-16 h-0.5 bg-[#C5A477] mx-auto" />
           <p className="text-sm text-[#7A4D27] leading-relaxed font-light">
-            Founded with an unwavering passion for fine accessories and fragrances that inspire effortless confidence. As a dedicated seller, Heeba meticulously vets and sources authentic gold jewelry, Dexcar Swiss-made timepieces, and genuine Arabian perfumes from world-renowned producers.
+            Founded with an unwavering passion for fine accessories and fragrances that inspire effortless confidence.
           </p>
         </div>
 
@@ -37,44 +35,11 @@ export default function AboutPage() {
             <p>
               At ADORNE BY HEEBA, every piece is chosen with discerning taste to complement your personal style, whether dressing for boardroom elegance, memorable celebrations, or everyday beauty.
             </p>
-            <p>
-              As a dedicated boutique seller, Heeba focuses on presenting only well-finished gold jewelry, genuine Swiss timepieces, and enchanting Arabian perfumes. Each item is individually inspected for smooth links, radiant luster, and fine craftsmanship so you can adorn yourself with lasting poise and joy.
-            </p>
+            
           </div>
         </div>
 
-        {/* Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-          <div className="bg-[#FFF9F1] p-6 rounded-xl border border-[#DCC8A9]">
-            <div className="w-12 h-12 bg-[#F7EBDD] rounded-full flex items-center justify-center text-[#C5A477] mx-auto mb-4">
-              <Sparkles className="w-6 h-6" />
-            </div>
-            <h3 className="font-serif text-lg font-semibold text-[#5A3517] mb-2">Artisanal Curation</h3>
-            <p className="text-xs text-[#7A4D27] leading-relaxed">
-              Every ring setting, herringbone link, and freshwater pearl is individually inspected for flawless symmetry.
-            </p>
-          </div>
-
-          <div className="bg-[#FFF9F1] p-6 rounded-xl border border-[#DCC8A9]">
-            <div className="w-12 h-12 bg-[#F7EBDD] rounded-full flex items-center justify-center text-[#C5A477] mx-auto mb-4">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-            <h3 className="font-serif text-lg font-semibold text-[#5A3517] mb-2">Direct Trust Workflow</h3>
-            <p className="text-xs text-[#7A4D27] leading-relaxed">
-              We operate exclusively through verified offline bank transfers, providing personal  attention to every order.
-            </p>
-          </div>
-
-          <div className="bg-[#FFF9F1] p-6 rounded-xl border border-[#DCC8A9]">
-            <div className="w-12 h-12 bg-[#F7EBDD] rounded-full flex items-center justify-center text-[#C5A477] mx-auto mb-4">
-              <Heart className="w-6 h-6" />
-            </div>
-            <h3 className="font-serif text-lg font-semibold text-[#5A3517] mb-2">Thoughtful Packaging</h3>
-            <p className="text-xs text-[#7A4D27] leading-relaxed">
-              Each order arrives encased in our signature plush velvet gift box, ready to delight you or someone you cherish.
-            </p>
-          </div>
-        </div>
+        
       </div>
     </div>
   );

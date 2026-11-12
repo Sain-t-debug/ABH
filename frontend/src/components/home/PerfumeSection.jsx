@@ -27,7 +27,9 @@ export default function PerfumeSection() {
             <div className="w-16 h-0.5 bg-[#C5A477]" />
 
             <p className="text-sm sm:text-base text-[#7A4D27] leading-relaxed font-light">
-              Experience the ADORNE fragrance vault. Retailed by Heeba, we bring you 100% authentic Arabian perfumes from premier Middle Eastern perfumeries—featuring <strong>Mutheer by Arabiyat Prestige</strong> with delicate pear, caramel and floral amber, alongside <strong>Opulent Oud</strong> and <strong>Ishq Al Shuyukh Silver</strong> by <strong>Lattafa</strong> for intoxicating, day-to-night sillage.
+              Experience the ADORNE fragrance vault. We belive a beautifl fragrance is more than just a finishing touch; it is an expression of personality, elegance and individuality.
+              whether you  love a warm, captiating notes or lights dedicatd fragrancss, find a scent that speaks to your personality and leavess a memorable impressions. <strong>Your Scent, Your Signature </strong>
+      
             </p>
 
             {/* Benefit Badges */}

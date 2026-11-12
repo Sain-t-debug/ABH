@@ -35,7 +35,7 @@ export default function BrandStory() {
           <div className="lg:col-span-7 space-y-6 order-1 lg:order-2">
             <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] font-semibold text-[#C5A477]">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Our Boutique Philosophy</span>
+              <span>Our Story </span>
             </div>
 
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#5A3517] font-normal leading-tight">
@@ -45,10 +45,15 @@ export default function BrandStory() {
 
             <div className="space-y-4 text-sm sm:text-base text-[#7A4D27] font-light leading-relaxed">
               <p>
-                At <strong>ADORNE BY HEEBA</strong>, Heeba is your trusted seller and personal curator of everyday fine jewelry, genuine Dexcar Swiss-made timepieces, and authentic Arabian perfumes. Rather than manufacturing, she meticulously sources each product from verified artisans and prestigious fragrance houses across the globe.
+                At <strong>ADORNE BY HEEBA</strong>, A Little Elegance,A Lot Of You
               </p>
               <p>
-                Every necklace, ring, and bridal accessory is personally checked for flawless finishing, rich golden radiance, and enduring beauty.
+                At Adorne By Heeba, We belive that the right acceory does more than mor than complete an outfit, it adds a little sparkle to the moments that make life beautiful. 
+              </p>
+
+              <p>
+                our collection is thoutfully curated for everyone who apreciate simplicity, elegance and timeless style. From every dayy jewellry and statement pieces to wristwatches and bridal accessories, we bring ou beautiful finds for every moods, occasions, and versions of you.
+                <strong>Because elegance isn't always about making a statement. Sometimes it is in the little details.</strong>
               </p>
             </div>
 

@@ -148,7 +148,7 @@ const sampleProducts = [
   {
     name: 'Ishq Al Shuyukh Silver by Lattafa Pride (100ml EDP)',
     category: 'Perfumes',
-    price: 42000,
+    price: 50000,
     discountPrice: 38000,
     stock: 8,
     materials: ['100ml Eau de Parfum (Pride Collector Edition)', 'Top: Bergamot & Lemon', 'Heart: Black Pepper & Pineapple', 'Base: Amberwood, Cedarwood & Vanilla'],
